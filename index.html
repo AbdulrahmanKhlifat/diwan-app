@@ -1,0 +1,3925 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ديوان الذاكرة — حافظ الشعر والطرائف والحِكَم</title>
+  <meta name="description" content="تطبيق ويب عربي متكامل لحفظ وتثبيت الأبيات الشعرية، القصص والطرائف الأدبية، والمقولات والحكم بنظام التكرار المتباعد.">
+  <meta name="theme-color" content="#14453D" id="meta-theme-color">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ديوان الذاكرة">
+  <meta name="mobile-web-app-capable" content="yes">
+
+  <!-- أيقونة SVG مدمجة للمتصفح والشاشة الرئيسية -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2314453D'/%3E%3Cstop offset='100%25' stop-color='%230B2823'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Crect x='10' y='10' width='108' height='108' rx='20' fill='none' stroke='%23D6A954' stroke-width='2.5' stroke-opacity='0.65'/%3E%3Cpath d='M64 26 L73 51 L98 60 L73 69 L64 94 L55 69 L30 60 L55 51 Z' fill='%23D6A954' fill-opacity='0.22' stroke='%23D6A954' stroke-width='2.5'/%3E%3Cpath d='M42 46 C50 41, 58 43, 64 50 C70 43, 78 41, 86 46 L86 82 C78 77, 70 79, 64 85 C58 79, 50 77, 42 82 Z' fill='none' stroke='%23FAF4E8' stroke-width='4' stroke-linejoin='round'/%3E%3Cline x1='64' y1='50' x2='64' y2='85' stroke='%23D6A954' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%2314453D'/%3E%3Crect x='14' y='14' width='152' height='152' rx='26' fill='none' stroke='%23D6A954' stroke-width='3.5' stroke-opacity='0.7'/%3E%3Cpath d='M58 64 C70 57, 81 60, 90 70 C99 60, 110 57, 122 64 L122 118 C110 111, 99 114, 90 123 C81 114, 70 111, 58 118 Z' fill='none' stroke='%23FAF4E8' stroke-width='5.5' stroke-linejoin='round'/%3E%3Cline x1='90' y1='70' x2='90' y2='123' stroke='%23D6A954' stroke-width='4'/%3E%3Ccircle cx='90' cy='46' r='6' fill='%23D6A954'/%3E%3C/svg%3E">
+
+  <!-- خطوط جوجل: Cairo للواجهة و Amiri للأدب والشعر (مع بدائل محلية للعمل أوفلاين) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================
+       1. المتغيرات والسمات (ورق تراثي / ليلي كحلي-زمردي)
+       ========================================= */
+    :root {
+      --bg-page: #F7F2E8;
+      --bg-surface: #FFFDF8;
+      --bg-elevated: #F1E9DA;
+      --bg-subtle: #EAE0CD;
+      --bg-header: rgba(255, 253, 248, 0.92);
+
+      --text-primary: #211D18;
+      --text-secondary: #5E554B;
+      --text-muted: #84786B;
+
+      --accent-primary: #14453D;
+      --accent-primary-hover: #0E342E;
+      --accent-primary-soft: rgba(20, 69, 61, 0.10);
+      --accent-gold: #B6862E;
+      --accent-gold-soft: rgba(182, 134, 46, 0.14);
+
+      --border-color: #E3D8C4;
+      --border-strong: #CEBE9E;
+
+      --badge-poetry-bg: rgba(20, 69, 61, 0.11);
+      --badge-poetry-fg: #124038;
+      --badge-story-bg: rgba(168, 92, 36, 0.12);
+      --badge-story-fg: #8E4B19;
+      --badge-quote-bg: rgba(45, 74, 117, 0.12);
+      --badge-quote-fg: #26436E;
+
+      --status-new-bg: rgba(45, 74, 117, 0.11);
+      --status-new-fg: #294A78;
+      --status-learning-bg: rgba(182, 134, 46, 0.15);
+      --status-learning-fg: #8D6417;
+      --status-mastered-bg: rgba(25, 116, 75, 0.13);
+      --status-mastered-fg: #15623E;
+
+      --danger: #B33A3A;
+      --danger-soft: rgba(179, 58, 58, 0.12);
+      --warning: #B87414;
+      --warning-soft: rgba(184, 116, 20, 0.14);
+      --success: #1B7A4E;
+      --success-soft: rgba(27, 122, 78, 0.13);
+
+      --shadow-sm: 0 2px 8px rgba(33, 29, 24, 0.05);
+      --shadow-md: 0 8px 24px rgba(33, 29, 24, 0.08);
+      --shadow-lg: 0 18px 42px rgba(20, 29, 24, 0.16);
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-pill: 999px;
+
+      --font-ui: 'Cairo', 'Segoe UI', Tahoma, system-ui, -apple-system, sans-serif;
+      --font-lit: 'Amiri', 'Traditional Arabic', 'Times New Roman', Georgia, serif;
+
+      --nav-height: 68px;
+      --bottom-nav-height: 68px;
+      --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0D161C;
+      --bg-surface: #14212A;
+      --bg-elevated: #1B2C38;
+      --bg-subtle: #223544;
+      --bg-header: rgba(15, 25, 33, 0.92);
+
+      --text-primary: #F3EDE0;
+      --text-secondary: #B7C4CE;
+      --text-muted: #8294A2;
+
+      --accent-primary: #34A387;
+      --accent-primary-hover: #42BC9E;
+      --accent-primary-soft: rgba(52, 163, 135, 0.15);
+      --accent-gold: #D9AC59;
+      --accent-gold-soft: rgba(217, 172, 89, 0.16);
+
+      --border-color: #243644;
+      --border-strong: #344D60;
+
+      --badge-poetry-bg: rgba(52, 163, 135, 0.16);
+      --badge-poetry-fg: #6CE0C2;
+      --badge-story-bg: rgba(227, 148, 82, 0.16);
+      --badge-story-fg: #F4B982;
+      --badge-quote-bg: rgba(114, 162, 232, 0.16);
+      --badge-quote-fg: #9CC2F7;
+
+      --status-new-bg: rgba(114, 162, 232, 0.16);
+      --status-new-fg: #9CC2F7;
+      --status-learning-bg: rgba(217, 172, 89, 0.18);
+      --status-learning-fg: #F0CB7D;
+      --status-mastered-bg: rgba(52, 181, 124, 0.18);
+      --status-mastered-fg: #6CE0AA;
+
+      --danger: #E06666;
+      --danger-soft: rgba(224, 102, 102, 0.16);
+      --warning: #E5A54B;
+      --warning-soft: rgba(229, 165, 75, 0.18);
+      --success: #45C287;
+      --success-soft: rgba(69, 194, 135, 0.17);
+
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    /* =========================================
+       2. الأساسيات وإعادة الضبط
+       ========================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-ui);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.65;
+      min-height: 100vh;
+      padding-bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom) + 24px);
+      background-image: radial-gradient(circle at 12% 8%, var(--accent-gold-soft), transparent 32%),
+                        radial-gradient(circle at 88% 18%, var(--accent-primary-soft), transparent 36%);
+      background-attachment: fixed;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    @media (min-width: 768px) {
+      body {
+        padding-bottom: 48px;
+      }
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      color: var(--accent-primary);
+      text-decoration: none;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 0 24px;
+      }
+    }
+
+    /* =========================================
+       3. الشريط العلوي والتنقل
+       ========================================= */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-header);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      height: var(--nav-height);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: none;
+      border: none;
+      padding: 0;
+      text-align: right;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #14453D, #0C2E28);
+      border: 1.5px solid rgba(214, 169, 84, 0.55);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-title {
+      font-family: var(--font-lit);
+      font-size: 1.38rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--text-primary);
+      display: block;
+    }
+
+    .brand-subtitle {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 1px;
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-elevated);
+      padding: 5px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-color);
+    }
+
+    @media (min-width: 768px) {
+      .desktop-nav {
+        display: flex;
+      }
+    }
+
+    .nav-tab {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all var(--transition);
+    }
+
+    .nav-tab:hover {
+      color: var(--text-primary);
+      background: var(--bg-surface);
+    }
+
+    .nav-tab.active {
+      background: var(--accent-primary);
+      color: #FFFDF8;
+      box-shadow: var(--shadow-sm);
+    }
+
+    [data-theme="dark"] .nav-tab.active {
+      color: #0B171D;
+    }
+
+    .nav-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: var(--accent-gold);
+      color: #FFFDF8;
+    }
+
+    .nav-tab.active .nav-badge {
+      background: #FFFDF8;
+      color: var(--accent-primary);
+    }
+
+    [data-theme="dark"] .nav-badge {
+      color: #121C22;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-gem {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--accent-gold);
+      background: var(--accent-gold-soft);
+      color: var(--accent-gold);
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      font-weight: 700;
+      transition: all var(--transition);
+    }
+
+    .btn-gem:hover {
+      background: var(--accent-gold);
+      color: #FFFDF8;
+      transform: translateY(-1px);
+    }
+
+    [data-theme="dark"] .btn-gem:hover {
+      color: #111B21;
+    }
+
+    .btn-gem span.gem-label {
+      display: none;
+    }
+
+    @media (min-width: 460px) {
+      .btn-gem span.gem-label {
+        display: inline;
+      }
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent-gold);
+      color: var(--text-primary);
+    }
+
+    /* شريط التنقل السفلي الثابت للموبايل */
+    .mobile-bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      background: var(--bg-header);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border-color);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    @media (min-width: 768px) {
+      .mobile-bottom-nav {
+        display: none;
+      }
+    }
+
+    .mobile-nav-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 6px 4px;
+      border-radius: 12px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      transition: all var(--transition);
+    }
+
+    .mobile-nav-btn.active {
+      color: var(--accent-primary);
+      background: var(--accent-primary-soft);
+    }
+
+    .mobile-nav-btn .mobile-badge {
+      position: absolute;
+      top: 2px;
+      left: 50%;
+      transform: translateX(-22px);
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--accent-gold);
+      color: #FFFDF8;
+      font-size: 0.68rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    [data-theme="dark"] .mobile-nav-btn .mobile-badge {
+      color: #101A20;
+    }
+
+    /* =========================================
+       4. لوحة الإحصائيات العليا
+       ========================================= */
+    main {
+      padding-top: 18px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        margin-bottom: 24px;
+      }
+    }
+
+    .stat-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), border-color var(--transition);
+    }
+
+    .stat-card.clickable {
+      cursor: pointer;
+    }
+
+    .stat-card.clickable:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-gold);
+    }
+
+    .stat-card.due-highlight {
+      border-color: var(--accent-gold);
+      background: linear-gradient(135deg, var(--bg-surface), var(--accent-gold-soft));
+    }
+
+    .stat-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .stat-icon.total { background: var(--accent-primary-soft); color: var(--accent-primary); }
+    .stat-icon.mastered { background: var(--status-mastered-bg); color: var(--status-mastered-fg); }
+    .stat-icon.due { background: var(--accent-gold-soft); color: var(--accent-gold); }
+    .stat-icon.streak { background: var(--badge-story-bg); color: var(--badge-story-fg); }
+
+    .stat-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--text-primary);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .stat-sub {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================================
+       5. الأقسام والتبويبات
+       ========================================= */
+    .view-section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: var(--font-lit);
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-desc {
+      margin: 2px 0 0;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* =========================================
+       6. أزرار عامة وموحدة
+       ========================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--accent-primary);
+      color: #FFFDF8;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-primary-hover);
+      transform: translateY(-1px);
+    }
+
+    [data-theme="dark"] .btn-primary {
+      color: #0B171D;
+    }
+
+    .btn-gold {
+      background: var(--accent-gold);
+      color: #FFFDF8;
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    [data-theme="dark"] .btn-gold {
+      color: #101A20;
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      border-color: var(--border-color);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-subtle);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 7px 11px;
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: transparent;
+    }
+
+    .btn-danger:hover {
+      background: var(--danger);
+      color: #FFF;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      border-radius: 9px;
+    }
+
+    /* =========================================
+       7. البحث والفلترة في المكتبة
+       ========================================= */
+    .filter-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .search-input-wrap svg {
+      position: absolute;
+      right: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      background: var(--bg-page);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 10px 13px;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .search-input-wrap .input {
+      padding-right: 40px;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px var(--accent-primary-soft);
+    }
+
+    .textarea {
+      min-height: 115px;
+      resize: vertical;
+      line-height: 1.8;
+    }
+
+    .filters-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 768px) {
+      .filters-row {
+        grid-template-columns: repeat(4, 1fr) auto;
+      }
+    }
+
+    .type-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .chip {
+      border: 1px solid var(--border-color);
+      background: var(--bg-page);
+      color: var(--text-secondary);
+      padding: 5px 13px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all var(--transition);
+    }
+
+    .chip:hover {
+      border-color: var(--accent-gold);
+      color: var(--text-primary);
+    }
+
+    .chip.active {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #FFFDF8;
+    }
+
+    [data-theme="dark"] .chip.active {
+      color: #0B171D;
+    }
+
+    .results-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      padding: 0 2px;
+    }
+
+    /* =========================================
+       8. بطاقات المكتبة وتنسيق الشعر العمودي
+       ========================================= */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 860px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .entry-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .entry-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    .entry-card.is-due {
+      border-right: 4px solid var(--accent-gold);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .badges-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .badge-poetry { background: var(--badge-poetry-bg); color: var(--badge-poetry-fg); }
+    .badge-story { background: var(--badge-story-bg); color: var(--badge-story-fg); }
+    .badge-quote { background: var(--badge-quote-bg); color: var(--badge-quote-fg); }
+
+    .badge-new { background: var(--status-new-bg); color: var(--status-new-fg); }
+    .badge-learning { background: var(--status-learning-bg); color: var(--status-learning-fg); }
+    .badge-mastered { background: var(--status-mastered-bg); color: var(--status-mastered-fg); }
+
+    .badge-due {
+      background: var(--accent-gold-soft);
+      color: var(--accent-gold);
+      border: 1px solid rgba(182, 134, 46, 0.35);
+    }
+
+    .card-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      margin: 0;
+      color: var(--text-primary);
+      line-height: 1.45;
+    }
+
+    .card-author {
+      font-size: 0.84rem;
+      color: var(--accent-gold);
+      font-weight: 700;
+      margin-top: -6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* صندوق النص الأدبي */
+    .literary-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      font-family: var(--font-lit);
+      font-size: 1.24rem;
+      line-height: 2;
+      color: var(--text-primary);
+    }
+
+    .poetry-verses {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bait-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: baseline;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .bait-sadr {
+      text-align: right;
+    }
+
+    .bait-ajuz {
+      text-align: left;
+    }
+
+    .bait-sep {
+      color: var(--accent-gold);
+      font-size: 0.78rem;
+      opacity: 0.8;
+      user-select: none;
+    }
+
+    @media (max-width: 520px) {
+      .bait-row {
+        grid-template-columns: 1fr;
+        gap: 2px;
+        padding-bottom: 6px;
+        border-bottom: 1px dashed var(--border-color);
+      }
+      .bait-row:last-child {
+        padding-bottom: 0;
+        border-bottom: none;
+      }
+      .bait-sadr {
+        text-align: right;
+        padding-left: 14%;
+      }
+      .bait-sep {
+        display: none;
+      }
+      .bait-ajuz {
+        text-align: left;
+        padding-right: 14%;
+      }
+    }
+
+    .prose-line {
+      margin: 0 0 6px;
+    }
+
+    .prose-line:last-child {
+      margin-bottom: 0;
+    }
+
+    .card-meta-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .meta-row strong {
+      color: var(--text-primary);
+      flex-shrink: 0;
+    }
+
+    .tags-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag-pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .tag-pill:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+
+    /* تحدي الرواية خلال 24 ساعة */
+    .narration-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px dashed var(--border-strong);
+      font-size: 0.8rem;
+    }
+
+    .narration-bar.done {
+      background: var(--success-soft);
+      border-style: solid;
+      border-color: rgba(27, 122, 78, 0.25);
+      color: var(--success);
+    }
+
+    .narration-hint {
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .narration-bar.done .narration-hint {
+      color: var(--success);
+    }
+
+    .btn-narrate {
+      border: 1px solid var(--accent-gold);
+      background: var(--bg-surface);
+      color: var(--accent-gold);
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 0.77rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all var(--transition);
+    }
+
+    .btn-narrate:hover {
+      background: var(--accent-gold);
+      color: #FFFDF8;
+    }
+
+    .btn-narrate.done {
+      background: var(--success);
+      border-color: var(--success);
+      color: #FFFDF8;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-color);
+      margin-top: auto;
+    }
+
+    .review-schedule {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* =========================================
+       9. المُختبِر التفاعلي (وضع الاستحضار)
+       ========================================= */
+    .quiz-shell {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .quiz-controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .quiz-mode-switch {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .quiz-progress-wrap {
+      margin-bottom: 16px;
+    }
+
+    .quiz-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .progress-track {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-gold));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .flashcard {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 26px 22px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .flashcard::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-gold), var(--accent-primary));
+    }
+
+    .flashcard-cue-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      letter-spacing: 0.02em;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .flashcard-prompt {
+      font-family: var(--font-lit);
+      font-size: 1.65rem;
+      line-height: 1.85;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 8px 0 12px;
+      text-align: center;
+      padding: 18px 14px;
+      background: var(--bg-page);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+    }
+
+    .hidden-ellipsis {
+      display: block;
+      margin-top: 10px;
+      color: var(--text-muted);
+      font-size: 1.15rem;
+      letter-spacing: 6px;
+      font-weight: 400;
+    }
+
+    .flashcard-author {
+      text-align: center;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hint-box {
+      background: var(--accent-gold-soft);
+      border: 1px dashed var(--accent-gold);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 0.86rem;
+      color: var(--text-primary);
+      margin: 0 auto 14px;
+      text-align: center;
+    }
+
+    .reveal-section {
+      text-align: center;
+      margin-top: 18px;
+    }
+
+    .answer-panel {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--border-strong);
+      animation: fadeIn 0.28s ease;
+    }
+
+    .rating-prompt {
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin: 20px 0 12px;
+    }
+
+    .rating-buttons {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 560px) {
+      .rating-buttons {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .rate-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 13px 12px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid transparent;
+      font-weight: 800;
+      font-size: 0.92rem;
+      transition: all var(--transition);
+    }
+
+    .rate-btn small {
+      font-weight: 600;
+      font-size: 0.75rem;
+      opacity: 0.88;
+    }
+
+    .rate-btn.fluent {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: rgba(27, 122, 78, 0.3);
+    }
+    .rate-btn.fluent:hover {
+      background: var(--success);
+      color: #FFF;
+      transform: translateY(-2px);
+    }
+
+    .rate-btn.hard {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border-color: rgba(184, 116, 20, 0.32);
+    }
+    .rate-btn.hard:hover {
+      background: var(--warning);
+      color: #FFF;
+      transform: translateY(-2px);
+    }
+
+    .rate-btn.forgot {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: rgba(179, 58, 58, 0.3);
+    }
+    .rate-btn.forgot:hover {
+      background: var(--danger);
+      color: #FFF;
+      transform: translateY(-2px);
+    }
+
+    .shortcut-hint {
+      display: none;
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .shortcut-hint {
+        display: block;
+      }
+    }
+
+    /* =========================================
+       10. نموذج الإضافة والتعديل
+       ========================================= */
+    .form-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .form-grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .field-help {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+    }
+
+    .type-selector {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .type-option {
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-page);
+      color: var(--text-secondary);
+      border-radius: var(--radius-sm);
+      padding: 11px 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all var(--transition);
+    }
+
+    .type-option.selected {
+      border-color: var(--accent-primary);
+      background: var(--accent-primary-soft);
+      color: var(--accent-primary);
+    }
+
+    .quick-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .quick-tag-btn {
+      font-size: 0.74rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px dashed var(--border-strong);
+      background: var(--bg-page);
+      color: var(--text-secondary);
+    }
+
+    .quick-tag-btn:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
+    .live-preview-box {
+      margin-top: 8px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px dashed var(--accent-gold);
+    }
+
+    .live-preview-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      margin-bottom: 6px;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 8px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    /* =========================================
+       11. الاستيراد المجمع والنسخ الاحتياطي
+       ========================================= */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 900px) {
+      .tools-grid {
+        grid-template-columns: 1.25fr 0.75fr;
+        align-items: start;
+      }
+    }
+
+    .panel-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .panel-title {
+      font-family: var(--font-lit);
+      font-size: 1.35rem;
+      margin: 0 0 6px;
+      color: var(--text-primary);
+    }
+
+    .bulk-preview-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 280px;
+      overflow-y: auto;
+      margin-top: 12px;
+      padding: 4px 0;
+    }
+
+    .bulk-preview-item {
+      background: var(--bg-page);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.84rem;
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 10px 0 14px;
+    }
+
+    .radio-card {
+      flex: 1;
+      min-width: 145px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-page);
+      cursor: pointer;
+      font-size: 0.84rem;
+    }
+
+    .radio-card input {
+      margin-top: 4px;
+      accent-color: var(--accent-primary);
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border-color);
+      margin: 18px 0;
+    }
+
+    /* =========================================
+       12. الحالات الفارغة والنوافذ المنبثقة والتنبيهات
+       ========================================= */
+    .empty-state {
+      text-align: center;
+      padding: 44px 20px;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      color: var(--text-secondary);
+    }
+
+    .empty-state h3 {
+      font-family: var(--font-lit);
+      font-size: 1.45rem;
+      color: var(--text-primary);
+      margin: 10px 0 6px;
+    }
+
+    .empty-state p {
+      max-width: 460px;
+      margin: 0 auto 18px;
+      font-size: 0.9rem;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(10, 18, 22, 0.62);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 600px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .modal-title {
+      font-family: var(--font-lit);
+      font-size: 1.4rem;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast-container {
+      position: fixed;
+      bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom) + 14px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+      width: min(92vw, 400px);
+    }
+
+    @media (min-width: 768px) {
+      .toast-container {
+        bottom: 24px;
+        left: 24px;
+        transform: none;
+      }
+    }
+
+    .toast {
+      background: #142622;
+      color: #FAF6EE;
+      border: 1px solid rgba(214, 169, 84, 0.45);
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 0.87rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: toastIn 0.24s ease;
+    }
+
+    [data-theme="dark"] .toast {
+      background: #1F3442;
+      color: #F6F0E4;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .code-sample {
+      background: var(--bg-page);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      white-space: pre-wrap;
+      line-height: 1.7;
+      margin: 8px 0 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الشريط العلوي -->
+  <header class="app-header">
+    <div class="container header-inner">
+      <button type="button" class="brand" id="brand-home-btn" aria-label="العودة إلى المكتبة">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M4 6.5C6.5 5 9.5 5.4 12 7.5C14.5 5.4 17.5 5 20 6.5V18.5C17.5 17 14.5 17.4 12 19.5C9.5 17.4 6.5 17 4 18.5V6.5Z" stroke="#FAF4E8" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M12 7.5V19.5" stroke="#D6A954" stroke-width="1.8"/>
+            <circle cx="12" cy="3.6" r="1.5" fill="#D6A954"/>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-title">ديوان الذاكرة</span>
+          <span class="brand-subtitle">حفظ وتثبيت الشعر والطرائف والحِكَم</span>
+        </span>
+      </button>
+
+      <!-- تبويبات الكمبيوتر -->
+      <nav class="desktop-nav" aria-label="التنقل الرئيسي">
+        <button type="button" class="nav-tab active" data-view="library">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>المكتبة</span>
+        </button>
+        <button type="button" class="nav-tab" data-view="quiz">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 1 7 7c0 2.4-1.2 4.5-3 5.7V17a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-2.3C6.2 13.5 5 11.4 5 9a7 7 0 0 1 7-7z"/><line x1="9" y1="22" x2="15" y2="22"/></svg>
+          <span>المُختبِر</span>
+          <span class="nav-badge" id="desktop-due-badge" style="display:none;">0</span>
+        </button>
+        <button type="button" class="nav-tab" data-view="editor">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          <span id="desktop-editor-tab-label">إضافة جديدة</span>
+        </button>
+        <button type="button" class="nav-tab" data-view="tools">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span>الاستيراد والنسخ</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-gem" id="random-gem-btn" title="عرض درّة عشوائية من مكتبتك">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span class="gem-label">درّة عشوائية</span>
+        </button>
+        <button type="button" class="icon-btn" id="theme-toggle-btn" title="تبديل الوضع النهاري والليلي" aria-label="تبديل الوضع النهاري والليلي">
+          <svg id="theme-icon-sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg id="theme-icon-moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- لوحة الإحصائيات العليا -->
+    <section class="stats-grid" aria-label="إحصائيات الديوان">
+      <div class="stat-card">
+        <div class="stat-icon total">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        </div>
+        <div>
+          <div class="stat-value" id="stat-total">0</div>
+          <div class="stat-label">إجمالي المحفوظات</div>
+          <div class="stat-sub" id="stat-narrated-sub">رُوِي منها: 0</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon mastered">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <div>
+          <div class="stat-value" id="stat-mastered">0</div>
+          <div class="stat-label">المحفوظات الراسخة</div>
+          <div class="stat-sub" id="stat-mastered-pct">0% من المكتبة</div>
+        </div>
+      </div>
+
+      <div class="stat-card clickable" id="stat-due-card" role="button" tabindex="0" title="انقر لبدء ورد المراجعة اليومي">
+        <div class="stat-icon due">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div>
+          <div class="stat-value" id="stat-due">0</div>
+          <div class="stat-label">ورد اليوم المستحق</div>
+          <div class="stat-sub" id="stat-due-sub">اضغط للمراجعة</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon streak">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2c.5 3.5 4 5.5 4 9.5a4 4 0 0 1-8 0c0-2 1-3.8 2.2-5.2-.1 1.7.7 2.8 1.8 3.2C11.4 7.5 11.3 4.8 12 2z"/><path d="M8.5 18.5a5.5 5.5 0 0 0 7 0"/></svg>
+        </div>
+        <div>
+          <div class="stat-value" id="stat-streak">0</div>
+          <div class="stat-label">سلسلة الالتزام</div>
+          <div class="stat-sub" id="stat-streak-sub">ابدأ وردك اليوم</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         القسم 1: المكتبة والخزنة
+         ========================================= -->
+    <section id="view-library" class="view-section active" aria-labelledby="library-heading">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title" id="library-heading">المكتبة والخزنة</h1>
+          <p class="section-desc">احفظ روائع الشعر والطرائف والحِكَم، ورتّبها حسب المواقف والوسوم لتستحضرها وقت الحاجة.</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="open-new-item-btn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>إضافة جديدة</span>
+        </button>
+      </div>
+
+      <div class="filter-panel">
+        <div class="search-row">
+          <div class="search-input-wrap">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="search-input" class="input" placeholder="ابحث في الأبيات، القصص، القائلين، المواقف أو الوسوم (يتجاهل التشكيل والهمزات)...">
+          </div>
+        </div>
+
+        <div class="type-chips" id="type-filter-chips" role="group" aria-label="تصفية حسب النوع">
+          <button type="button" class="chip active" data-type="all">الكل</button>
+          <button type="button" class="chip" data-type="poetry">شعر وأبيات</button>
+          <button type="button" class="chip" data-type="story">قصص وطرائف</button>
+          <button type="button" class="chip" data-type="quote">مقولات وحِكَم</button>
+        </div>
+
+        <div class="filters-row">
+          <select id="filter-author" class="select" aria-label="تصفية حسب القائل أو الشاعر">
+            <option value="all">كل القائلين والشعراء</option>
+          </select>
+
+          <select id="filter-tag" class="select" aria-label="تصفية حسب الوسم">
+            <option value="all">كل الوسوم</option>
+          </select>
+
+          <select id="filter-status" class="select" aria-label="تصفية حسب حالة التثبيت">
+            <option value="all">كل حالات التثبيت</option>
+            <option value="due">مستحق للمراجعة اليوم</option>
+            <option value="new">جديد</option>
+            <option value="learning">قيد التثبيت</option>
+            <option value="mastered">راسخ</option>
+            <option value="unnarrated">لم يُروَ لشخص بعد</option>
+          </select>
+
+          <select id="sort-select" class="select" aria-label="ترتيب العناصر">
+            <option value="due-first">المستحق أولاً</option>
+            <option value="newest">الأحدث إضافة</option>
+            <option value="oldest">الأقدم إضافة</option>
+            <option value="alpha">أبجدياً</option>
+          </select>
+
+          <button type="button" class="btn btn-secondary btn-sm" id="reset-filters-btn" style="display:none;">مسح الفلاتر</button>
+        </div>
+      </div>
+
+      <div class="results-meta">
+        <span id="results-count">عرض 0 عنصر</span>
+        <span id="active-filter-summary"></span>
+      </div>
+
+      <div id="library-list" class="cards-grid"></div>
+    </section>
+
+    <!-- =========================================
+         القسم 2: المُختبِر التفاعلي (وضع الاستحضار)
+         ========================================= -->
+    <section id="view-quiz" class="view-section" aria-labelledby="quiz-heading">
+      <div class="quiz-shell">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title" id="quiz-heading">المُختبِر التفاعلي</h1>
+            <p class="section-desc">درّب ذاكرتك على الاستحضار النشط؛ حاول استرجاع النص من السطر المفتاحي أو صدر البيت قبل كشف الإجابة.</p>
+          </div>
+        </div>
+
+        <div class="quiz-controls-bar">
+          <div class="quiz-mode-switch">
+            <button type="button" class="chip active" id="quiz-mode-due" data-quiz-mode="due">ورد اليوم المستحق</button>
+            <button type="button" class="chip" id="quiz-mode-random" data-quiz-mode="random">مراجعة عشوائية</button>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <select id="quiz-type-filter" class="select" style="width:auto; padding:6px 12px; font-size:0.83rem;" aria-label="نوع الاختبار">
+              <option value="all">كل الأنواع</option>
+              <option value="poetry">الشعر فقط</option>
+              <option value="story">القصص فقط</option>
+              <option value="quote">المقولات فقط</option>
+            </select>
+            <button type="button" class="btn btn-secondary btn-sm" id="quiz-restart-btn" title="بدء جلسة جديدة">جلسة جديدة</button>
+          </div>
+        </div>
+
+        <div id="quiz-stage"></div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         القسم 3: إضافة / تعديل عنصر
+         ========================================= -->
+    <section id="view-editor" class="view-section" aria-labelledby="editor-heading">
+      <div class="form-card">
+        <div class="section-header" style="margin-bottom:18px;">
+          <div>
+            <h1 class="section-title" id="editor-heading">إضافة درّة جديدة إلى الديوان</h1>
+            <p class="section-desc" id="editor-subtitle">أضف بيتاً شعرياً أو قصة طريفة أو مقولة بليغة لتدخل مباشرة في جدول التكرار المتباعد.</p>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="cancel-edit-btn" style="display:none;">إلغاء التعديل</button>
+        </div>
+
+        <form id="item-form" class="form-grid" novalidate>
+          <input type="hidden" id="item-id">
+
+          <div class="field-group">
+            <span class="field-label">تصنيف العنصر</span>
+            <div class="type-selector" id="form-type-selector">
+              <button type="button" class="type-option selected" data-value="poetry">
+                <span>📜</span>
+                <span>بيت / مقطوعة شعرية</span>
+              </button>
+              <button type="button" class="type-option" data-value="story">
+                <span>📖</span>
+                <span>قصة / طرفة</span>
+              </button>
+              <button type="button" class="type-option" data-value="quote">
+                <span>💎</span>
+                <span>مقولة / حكمة</span>
+              </button>
+            </div>
+            <input type="hidden" id="item-type" value="poetry">
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label class="field-label" for="item-title">
+                <span>العنوان أو السطر المفتاحي *</span>
+              </label>
+              <input type="text" id="item-title" class="input" required placeholder="مثال: على قدر أهل العزم / جواب الغلام لعمر بن عبد العزيز">
+              <span class="field-help">جملة قصيرة تُستخدم كإشارة لاستدعاء القصة أو المقطوعة أثناء الاختبار.</span>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="item-author">
+                <span>القائل / الشاعر / المصدر</span>
+              </label>
+              <input type="text" id="item-author" class="input" list="authors-datalist" placeholder="مثال: أبو الطيب المتنبي، الجاحظ، العقد الفريد">
+              <datalist id="authors-datalist"></datalist>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="item-text">
+              <span>النص الكامل *</span>
+              <button type="button" class="btn btn-ghost btn-sm" id="insert-shatr-btn" style="padding:3px 9px; font-size:0.75rem;">+ إدراج فاصل شطرين (***)</button>
+            </label>
+            <textarea id="item-text" class="textarea" required placeholder="للشعر العمودي: افصل بين الصدر والعجز بـ *** أو ... (كل بيت في سطر).&#10;مثال:&#10;على قدر أهل العزم تأتي العزائم *** وتأتي على قدر الكرام المكارم"></textarea>
+            <span class="field-help">إذا وُضع <code>***</code> أو <code>...</code> بين الشطرين يُعرض كصدر وعجز منسّقين، وإلا يُعرض كنثر أو شعر حر طبيعي.</span>
+
+            <div class="live-preview-box" id="poetry-live-preview" style="display:none;">
+              <div class="live-preview-title">معاينة تنسيق الأبيات:</div>
+              <div id="poetry-live-preview-content" class="literary-box" style="background:var(--bg-surface);"></div>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label class="field-label" for="item-tags">
+                <span>الوسوم والتصنيفات</span>
+              </label>
+              <input type="text" id="item-tags" class="input" placeholder="افصل بينها بفاصلة: حكمة، سرعة بديهة، غزل">
+              <div class="quick-tags" aria-label="وسوم مقترحة">
+                <button type="button" class="quick-tag-btn" data-add-tag="حكمة">+ حكمة</button>
+                <button type="button" class="quick-tag-btn" data-add-tag="سرعة بديهة">+ سرعة بديهة</button>
+                <button type="button" class="quick-tag-btn" data-add-tag="بلاغة">+ بلاغة</button>
+                <button type="button" class="quick-tag-btn" data-add-tag="غزل">+ غزل</button>
+                <button type="button" class="quick-tag-btn" data-add-tag="موقف تاريخي">+ موقف تاريخي</button>
+                <button type="button" class="quick-tag-btn" data-add-tag="فخر">+ فخر</button>
+                <button type="button" class="quick-tag-btn" data-add-tag="صبر">+ صبر</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="item-occasion">
+                <span>الموقف المناسب للاستحضار</span>
+              </label>
+              <input type="text" id="item-occasion" class="input" placeholder="متى أستحضرها أو أرويها في المجالس والواقع؟">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="item-notes">
+              <span>شرح مفردات أو ملاحظة شخصية (اختياري)</span>
+            </label>
+            <textarea id="item-notes" class="textarea" style="min-height:80px;" placeholder="معاني كلمات غريبة، مناسبة القول، أو فكرة مرتبطة به..."></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" id="reset-form-btn">تفريغ الحقول</button>
+            <button type="submit" class="btn btn-primary" id="save-item-btn">حفظ في الديوان</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- =========================================
+         القسم 4: الاستيراد السريع والنسخ الاحتياطي
+         ========================================= -->
+    <section id="view-tools" class="view-section" aria-labelledby="tools-heading">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title" id="tools-heading">الاستيراد السريع والنسخ الاحتياطي</h1>
+          <p class="section-desc">أضف عشرات الأبيات والمقولات دفعة واحدة، أو انقل مكتبتك بأمان بين أجهزتك عبر ملفات JSON.</p>
+        </div>
+      </div>
+
+      <div class="tools-grid">
+        <!-- إضافة مجمعة -->
+        <div class="panel-card">
+          <h2 class="panel-title">إضافة مجمّعة (Bulk Import)</h2>
+          <p class="field-help" style="margin-top:0;">يدعم ثلاث صيغ ذكية تلقائياً: <strong>صيغة السطر السريع</strong> (<code>النص | القائل | الوسوم</code>)، أو <strong>الكتل المفصولة بـ <code>===</code></strong>، أو <strong>مصفوفة JSON</strong>.</p>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin:10px 0;">
+            <button type="button" class="btn btn-secondary btn-sm" id="insert-bulk-example-lines">مثال الصيغة السريعة</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="insert-bulk-example-blocks">مثال الكتل المفصّلة</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="clear-bulk-btn">مسح الصندوق</button>
+          </div>
+
+          <textarea id="bulk-input" class="textarea" style="min-height:175px;" placeholder="الصق هنا عدة أبيات أو مقولات أو JSON...&#10;&#10;مثال سريع (كل سطر عنصر):&#10;لا تحسبن المجد تمراً أنت آكله *** لن تبلغ المجد حتى تلعق الصبرا | شاعر عربي | حكمة، صبر&#10;العلم صيد والكتابة قيده | الإمام الشافعي | علم، حكمة"></textarea>
+
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-top:12px;">
+            <span id="bulk-status-text" class="field-help">اكتب أو الصق المحتوى لمعاينته فوراً قبل الحفظ.</span>
+            <button type="button" class="btn btn-primary" id="bulk-save-btn" disabled>حفظ العناصر المستوردة (0)</button>
+          </div>
+
+          <div id="bulk-preview-container" class="bulk-preview-list"></div>
+        </div>
+
+        <!-- النسخ الاحتياطي والاستعادة -->
+        <div class="panel-card">
+          <h2 class="panel-title">النسخ الاحتياطي (JSON)</h2>
+          <p class="field-help" style="margin-top:0;">تُحفظ بياناتك تلقائياً في متصفحك محلياً. احفظ نسخة احتياطية دورياً لنقلها بين الهاتف والكمبيوتر.</p>
+
+          <div style="display:flex; flex-direction:column; gap:10px; margin-top:14px;">
+            <button type="button" class="btn btn-gold" id="export-json-btn">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>تصدير نسخة احتياطية (JSON)</span>
+            </button>
+          </div>
+
+          <div class="divider"></div>
+
+          <h3 style="margin:0 0 6px; font-size:1rem;">استيراد نسخة احتياطية</h3>
+          <p class="field-help" style="margin:0;">اختر أسلوب الاستيراد قبل رفع ملف النسخة الاحتياطية:</p>
+
+          <div class="radio-group">
+            <label class="radio-card">
+              <input type="radio" name="restore-mode" value="merge" checked>
+              <span>
+                <strong>الدمج الذكي</strong><br>
+                <span class="field-help">إضافة العناصر الجديدة وتجاهل المكرّر دون حذف مكتبتك الحالية.</span>
+              </span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="restore-mode" value="replace">
+              <span>
+                <strong>الاستبدال الكامل</strong><br>
+                <span class="field-help">استبدال المكتبة الحالية بالكامل بمحتوى ملف النسخة الاحتياطية.</span>
+              </span>
+            </label>
+          </div>
+
+          <input type="file" id="import-json-file" accept=".json,application/json" style="display:none;">
+          <button type="button" class="btn btn-secondary" id="trigger-import-json-btn" style="width:100%;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span>اختيار ملف نسخة احتياطية (.json)</span>
+          </button>
+
+          <div class="divider"></div>
+
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <div class="field-help" id="storage-info-text">حجم التخزين المحلي: —</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary btn-sm" id="restore-samples-btn">إضافة الأمثلة التراثية</button>
+              <button type="button" class="btn btn-danger btn-sm" id="clear-all-data-btn">مسح كامل المكتبة</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- شريط التنقل السفلي للموبايل -->
+  <nav class="mobile-bottom-nav" aria-label="التنقل السريع للموبايل">
+    <button type="button" class="mobile-nav-btn active" data-view="library">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>المكتبة</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-view="quiz">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 0 1 7 7c0 2.4-1.2 4.5-3 5.7V17a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-2.3C6.2 13.5 5 11.4 5 9a7 7 0 0 1 7-7z"/><line x1="9" y1="22" x2="15" y2="22"/></svg>
+      <span>المُختبِر</span>
+      <span class="mobile-badge" id="mobile-due-badge" style="display:none;">0</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-view="editor">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+      <span>إضافة</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-view="tools">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      <span>النسخ</span>
+    </button>
+  </nav>
+
+  <!-- نافذة درّة عشوائية -->
+  <div class="modal-backdrop" id="gem-modal" role="dialog" aria-modal="true" aria-labelledby="gem-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="gem-modal-title">✦ درّة عشوائية من ديوانك</h2>
+        <button type="button" class="icon-btn" id="close-gem-modal" aria-label="إغلاق">✕</button>
+      </div>
+      <div id="gem-modal-body"></div>
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-top:18px; padding-top:12px; border-top:1px solid var(--border-color);">
+        <button type="button" class="btn btn-gold" id="next-gem-btn">درّة أخرى ✦</button>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn btn-secondary" id="copy-gem-btn">نسخ منسّق</button>
+          <button type="button" class="btn btn-ghost" id="done-gem-btn">إغلاق</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة التأكيد المخصصة -->
+  <div class="modal-backdrop" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+    <div class="modal-dialog" style="max-width:440px;">
+      <div class="modal-header">
+        <h2 class="modal-title" id="confirm-modal-title">تأكيد الإجراء</h2>
+        <button type="button" class="icon-btn" id="close-confirm-modal" aria-label="إغلاق">✕</button>
+      </div>
+      <p id="confirm-modal-message" style="margin:0 0 20px; color:var(--text-secondary);"></p>
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button type="button" class="btn btn-secondary" id="confirm-cancel-btn">تراجع</button>
+        <button type="button" class="btn btn-danger" id="confirm-ok-btn">تأكيد</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- حاوية الإشعارات الفورية -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================
+         1. الثوابت وإعدادات التكرار المتباعد
+         ========================================= */
+      const STORAGE_KEY = 'diwan_al_dhakira_v1';
+      const THEME_KEY = 'diwan_al_dhakira_theme';
+      const SRS_INTERVALS = [1, 3, 7, 14, 30]; // يوم -> 3 أيام -> 7 أيام -> 14 يوماً -> 30 يوماً
+
+      const TYPE_META = {
+        poetry: { label: 'بيت / مقطوعة شعرية', short: 'شعر', badgeClass: 'badge-poetry' },
+        story:  { label: 'قصة / طرفة',         short: 'قصة وطرفة', badgeClass: 'badge-story' },
+        quote:  { label: 'مقولة / حكمة',        short: 'مقولة وحكمة', badgeClass: 'badge-quote' }
+      };
+
+      /* =========================================
+         2. دوال مساعدة (تواريخ، عربية، أمان، نسخ)
+         ========================================= */
+      function getTodayStr() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + day;
+      }
+
+      function addDaysStr(dateStr, days) {
+        const parts = dateStr.split('-').map(Number);
+        const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+        dt.setDate(dt.getDate() + days);
+        const y = dt.getFullYear();
+        const m = String(dt.getMonth() + 1).padStart(2, '0');
+        const d = String(dt.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + d;
+      }
+
+      function diffDaysFromToday(dateStr) {
+        const t = getTodayStr().split('-').map(Number);
+        const p = dateStr.split('-').map(Number);
+        const todayMs = new Date(t[0], t[1] - 1, t[2]).getTime();
+        const targetMs = new Date(p[0], p[1] - 1, p[2]).getTime();
+        return Math.round((targetMs - todayMs) / 86400000);
+      }
+
+      function formatArabicInterval(days) {
+        if (days <= 0) return 'اليوم';
+        if (days === 1) return 'غداً (يوم واحد)';
+        if (days === 2) return 'بعد يومين';
+        if (days >= 3 && days <= 10) return 'بعد ' + days + ' أيام';
+        return 'بعد ' + days + ' يوماً';
+      }
+
+      function formatDueLabel(dateStr) {
+        const diff = diffDaysFromToday(dateStr);
+        if (diff < 0) {
+          const late = Math.abs(diff);
+          return late === 1 ? 'متأخرة منذ أمس' : 'متأخرة ' + late + (late <= 10 ? ' أيام' : ' يوماً');
+        }
+        if (diff === 0) return 'تستحق المراجعة اليوم';
+        if (diff === 1) return 'المراجعة القادمة: غداً';
+        if (diff === 2) return 'المراجعة القادمة: بعد يومين';
+        return 'المراجعة القادمة: بعد ' + diff + (diff <= 10 ? ' أيام' : ' يوماً');
+      }
+
+      function generateId() {
+        return 'dw_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+      }
+
+      function escapeHtml(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function normalizeArabic(str) {
+        if (!str) return '';
+        return String(str)
+          .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '')
+          .replace(/[أإآٱ]/g, 'ا')
+          .replace(/ة/g, 'ه')
+          .replace(/ى/g, 'ي')
+          .replace(/ؤ/g, 'و')
+          .replace(/ئ/g, 'ي')
+          .toLowerCase()
+          .trim();
+      }
+
+      function parseTagsInput(raw) {
+        if (Array.isArray(raw)) {
+          return Array.from(new Set(raw.map(function (t) { return String(t).trim(); }).filter(Boolean)));
+        }
+        if (!raw) return [];
+        return Array.from(new Set(
+          String(raw)
+            .split(/[,،#]+/)
+            .map(function (t) { return t.trim(); })
+            .filter(Boolean)
+        ));
+      }
+
+      function getMasteryInfo(stage) {
+        const s = Number(stage) || 0;
+        if (s <= 0) return { key: 'new', label: 'جديد', badgeClass: 'badge-new' };
+        if (s >= 4) return { key: 'mastered', label: 'راسخ', badgeClass: 'badge-mastered' };
+        return { key: 'learning', label: 'قيد التثبيت', badgeClass: 'badge-learning' };
+      }
+
+      function splitHemistich(line) {
+        const regex = /\s*(?:\*{3}|\.{3}|…)\s*/;
+        if (!regex.test(line)) return null;
+        const parts = line.split(regex).map(function (p) { return p.trim(); }).filter(Boolean);
+        if (parts.length >= 2) {
+          return [parts[0], parts.slice(1).join(' ')];
+        }
+        return null;
+      }
+
+      function renderLiteraryTextHtml(text, type) {
+        const lines = String(text || '').split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+        if (!lines.length) return '';
+
+        const hasClassicVerses = lines.some(function (l) { return splitHemistich(l) !== null; });
+
+        if (type === 'poetry' || hasClassicVerses) {
+          let html = '<div class="poetry-verses">';
+          lines.forEach(function (line) {
+            const pair = splitHemistich(line);
+            if (pair) {
+              html += '<div class="bait-row">'
+                + '<span class="bait-sadr">' + escapeHtml(pair[0]) + '</span>'
+                + '<span class="bait-sep" aria-hidden="true">✦</span>'
+                + '<span class="bait-ajuz">' + escapeHtml(pair[1]) + '</span>'
+                + '</div>';
+            } else {
+              html += '<p class="prose-line" style="text-align:center;">' + escapeHtml(line) + '</p>';
+            }
+          });
+          html += '</div>';
+          return html;
+        }
+
+        return lines.map(function (line) {
+          return '<p class="prose-line">' + escapeHtml(line) + '</p>';
+        }).join('');
+      }
+
+      function formatForCopy(item) {
+        const lines = String(item.text || '').split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+        const formattedBody = lines.map(function (line) {
+          const pair = splitHemistich(line);
+          return pair ? (pair[0] + '  —  ' + pair[1]) : line;
+        }).join('\n');
+
+        const parts = [];
+        if (item.type === 'story' && item.title) {
+          parts.push('❖ ' + item.title);
+          parts.push(formattedBody);
+        } else if (item.type === 'quote') {
+          parts.push('«' + formattedBody + '»');
+        } else {
+          parts.push(formattedBody);
+        }
+
+        if (item.author) {
+          parts.push('— ' + item.author);
+        }
+        if (item.notes) {
+          parts.push('✦ ' + item.notes);
+        }
+        return parts.join('\n\n');
+      }
+
+      function copyTextToClipboard(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(successMsg || 'تم النسخ المنسّق بنجاح ✓');
+          }).catch(function () {
+            fallbackCopy(text, successMsg);
+          });
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg || 'تم النسخ المنسّق بنجاح ✓');
+        } catch (e) {
+          showToast('تعذّر النسخ التلقائي، يمكنك تحديد النص ونسخه يدوياً.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function showToast(message) {
+        const container = document.getElementById('toast-container');
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.textContent = message;
+        container.appendChild(el);
+        setTimeout(function () {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(8px)';
+          el.style.transition = 'all 0.25s ease';
+          setTimeout(function () {
+            if (el.parentNode) el.parentNode.removeChild(el);
+          }, 260);
+        }, 2800);
+      }
+
+      /* =========================================
+         3. أمثلة البداية الأصيلة (أول فتح فقط)
+         ========================================= */
+      function createSeedItems() {
+        const today = getTodayStr();
+        const nowIso = new Date().toISOString();
+        return [
+          {
+            id: generateId(),
+            type: 'story',
+            title: 'المرء بأصغريه: قلبه ولسانه',
+            text: 'لمّا أفضت الخلافة إلى عمر بن عبد العزيز وفدت عليه الوفود، فتقدّم وفد الحجاز وفيهم غلامٌ صغير السنّ يريد الكلام، فقال له عمر: ليتكلّم من هو أسنّ منك. فقال الغلام: يا أمير المؤمنين، إنما المرء بأصغريه: قلبه ولسانه، فإذا منح الله العبد لساناً لافظاً وقلباً حافظاً فقد استحقّ الكلام؛ ولو أن الأمر بالسنّ لكان في الأمة من هو أحقّ بمجلسك هذا منك! فأُعجب عمر بفصاحته وأذن له بالكلام.',
+            author: 'من أخبار عمر بن عبد العزيز (العقد الفريد)',
+            tags: ['سرعة بديهة', 'بلاغة', 'موقف تاريخي', 'فطنة'],
+            occasion: 'عند التقليل من شأن شابٍ لصغر سنّه، أو عند الحديث عن قيمة العقل والبيان فوق العمر.',
+            notes: 'الأصغران: القلب واللسان. وجَمَع ردّ الغلام بين الأدب الجمّ والحجّة القاطعة.',
+            stage: 0,
+            nextReviewDate: today,
+            reviewCount: 0,
+            narrated: false,
+            narratedAt: null,
+            createdAt: nowIso
+          },
+          {
+            id: generateId(),
+            type: 'poetry',
+            title: 'على قدر أهل العزم تأتي العزائم',
+            text: 'عَلى قَدرِ أَهلِ العَزمِ تَأتي العَزائِمُ *** وَتَأتي عَلى قَدرِ الكِرامِ المَكارِمُ\nوَتَعظُمُ في عَينِ الصَغيرِ صِغارُها *** وَتَصغُرُ في عَينِ العَظيمِ العَظائِمُ',
+            author: 'أبو الطيب المتنبي',
+            tags: ['حكمة', 'علو الهمة', 'بلاغة', 'فخر'],
+            occasion: 'لتحفيز النفس أو الآخرين عند خوض تحدٍّ كبير، أو عند الاستصغار من العقبات.',
+            notes: 'من قصيدة المتنبي الشهيرة في وصف قلعة الحدث الحمراء؛ يبرز فيها التناسب بين همة المرء وحجم منجزاته.',
+            stage: 1,
+            nextReviewDate: today,
+            reviewCount: 1,
+            narrated: false,
+            narratedAt: null,
+            createdAt: nowIso
+          },
+          {
+            id: generateId(),
+            type: 'quote',
+            title: 'قيمة كل امرئٍ ما يُحسنه',
+            text: 'قيمةُ كلِّ امرئٍ ما يُحسنه، والناسُ أعداءُ ما جهلوا.',
+            author: 'علي بن أبي طالب رضي الله عنه',
+            tags: ['حكمة', 'إتقان', 'معرفة'],
+            occasion: 'عند الحديث عن أهمية الإتقان والتخصّص، أو عند مواجهة نقدٍ نابعٍ من عدم فهم الموضوع.',
+            notes: 'تجمع الحكمة مبدأين عميقين: شرف المرء بإجادته لعمله، وأن النفور من الشيء كثيراً ما يكون سببه الجهل به.',
+            stage: 2,
+            nextReviewDate: addDaysStr(today, 3),
+            reviewCount: 2,
+            narrated: true,
+            narratedAt: nowIso,
+            createdAt: nowIso
+          },
+          {
+            id: generateId(),
+            type: 'poetry',
+            title: 'دع الأيام تفعل ما تشاء',
+            text: 'دَعِ الأَيّامَ تَفعَلُ ما تَشاءُ ... وَطِب نَفساً إِذا حَكَمَ القَضاءُ\nوَلا تَجزَع لِحادِثَةِ اللَيالي ... فَما لِحَوادِثِ الدُنيا بَقاءُ\nوَكُن رَجُلاً عَلى الأَهوالِ جَلداً ... وَشيمَتُكَ السَماحَةُ وَالوَفاءُ',
+            author: 'الإمام الشافعي',
+            tags: ['حكمة', 'صبر', 'طمأنينة', 'أخلاق'],
+            occasion: 'عند مواساة صديق يمرّ بضائقة، أو لتذكير النفس بالسكينة والجلد أمام تقلبات الحياة.',
+            notes: 'الجَلَد: القوة والصبر والتحمّل. الشيمة: الخُلق والطبع الأصيل.',
+            stage: 4,
+            nextReviewDate: addDaysStr(today, 14),
+            reviewCount: 5,
+            narrated: true,
+            narratedAt: nowIso,
+            createdAt: nowIso
+          }
+        ];
+      }
+
+      /* =========================================
+         4. الحالة والتخزين المحلي (localStorage)
+         ========================================= */
+      let state = {
+        initialized: true,
+        items: [],
+        streak: {
+          count: 0,
+          lastActiveDate: null
+        }
+      };
+
+      const uiState = {
+        currentView: 'library',
+        filterType: 'all',
+        filterAuthor: 'all',
+        filterTag: 'all',
+        filterStatus: 'all',
+        sortBy: 'due-first',
+        searchQuery: '',
+        editingId: null,
+        quizMode: 'due',
+        quizTypeFilter: 'all',
+        quizQueue: [],
+        quizIndex: 0,
+        quizRevealed: false,
+        quizHintShown: false,
+        quizSessionStats: { fluent: 0, hard: 0, forgot: 0 },
+        currentGemId: null,
+        bulkParsed: []
+      };
+
+      function sanitizeItem(raw) {
+        const today = getTodayStr();
+        const validType = TYPE_META[raw.type] ? raw.type : 'quote';
+        return {
+          id: raw.id ? String(raw.id) : generateId(),
+          type: validType,
+          title: String(raw.title || '').trim() || 'بدون عنوان',
+          text: String(raw.text || '').trim(),
+          author: String(raw.author || '').trim(),
+          tags: parseTagsInput(raw.tags),
+          occasion: String(raw.occasion || '').trim(),
+          notes: String(raw.notes || '').trim(),
+          stage: Math.max(0, Number(raw.stage) || 0),
+          nextReviewDate: (typeof raw.nextReviewDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(raw.nextReviewDate))
+            ? raw.nextReviewDate
+            : today,
+          reviewCount: Math.max(0, Number(raw.reviewCount) || 0),
+          narrated: Boolean(raw.narrated),
+          narratedAt: raw.narratedAt || null,
+          createdAt: raw.createdAt || new Date().toISOString()
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw === null) {
+            state = {
+              initialized: true,
+              items: createSeedItems(),
+              streak: { count: 0, lastActiveDate: null }
+            };
+            saveState();
+            return;
+          }
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.items)) {
+            state = {
+              initialized: true,
+              items: parsed.items.map(sanitizeItem).filter(function (i) { return i.text.length > 0; }),
+              streak: {
+                count: Number(parsed.streak && parsed.streak.count) || 0,
+                lastActiveDate: (parsed.streak && parsed.streak.lastActiveDate) || null
+              }
+            };
+          } else {
+            state = {
+              initialized: true,
+              items: createSeedItems(),
+              streak: { count: 0, lastActiveDate: null }
+            };
+            saveState();
+          }
+        } catch (err) {
+          state = {
+            initialized: true,
+            items: createSeedItems(),
+            streak: { count: 0, lastActiveDate: null }
+          };
+          saveState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          showToast('تعذّر الحفظ في التخزين المحلي؛ ربما امتلأت المساحة.');
+        }
+        updateStorageInfo();
+      }
+
+      function recordDailyActivity() {
+        const today = getTodayStr();
+        const yesterday = addDaysStr(today, -1);
+        if (state.streak.lastActiveDate === today) {
+          return;
+        }
+        if (state.streak.lastActiveDate === yesterday) {
+          state.streak.count = (Number(state.streak.count) || 0) + 1;
+        } else {
+          state.streak.count = 1;
+        }
+        state.streak.lastActiveDate = today;
+      }
+
+      function getActiveStreak() {
+        const today = getTodayStr();
+        const yesterday = addDaysStr(today, -1);
+        if (state.streak.lastActiveDate === today || state.streak.lastActiveDate === yesterday) {
+          return Number(state.streak.count) || 0;
+        }
+        return 0;
+      }
+
+      /* =========================================
+         5. إعداد الثيم والـ PWA Manifest
+         ========================================= */
+      function initTheme() {
+        const saved = localStorage.getItem(THEME_KEY);
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = saved || (prefersDark ? 'dark' : 'light');
+        applyTheme(theme);
+      }
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem(THEME_KEY, theme);
+        const sun = document.getElementById('theme-icon-sun');
+        const moon = document.getElementById('theme-icon-moon');
+        const metaTheme = document.getElementById('meta-theme-color');
+        if (theme === 'dark') {
+          sun.style.display = 'block';
+          moon.style.display = 'none';
+          if (metaTheme) metaTheme.setAttribute('content', '#0D161C');
+        } else {
+          sun.style.display = 'none';
+          moon.style.display = 'block';
+          if (metaTheme) metaTheme.setAttribute('content', '#14453D');
+        }
+      }
+
+      function injectWebManifest() {
+        try {
+          const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2314453D'/%3E%3Crect x='40' y='40' width='432' height='432' rx='80' fill='none' stroke='%23D6A954' stroke-width='10' stroke-opacity='0.7'/%3E%3Cpath d='M168 184 C200 164, 232 172, 256 200 C280 172, 312 164, 344 184 L344 328 C312 308, 280 316, 256 340 C232 316, 200 308, 168 328 Z' fill='none' stroke='%23FAF4E8' stroke-width='16' stroke-linejoin='round'/%3E%3Cline x1='256' y1='200' x2='256' y2='340' stroke='%23D6A954' stroke-width='12'/%3E%3Ccircle cx='256' cy='132' r='16' fill='%23D6A954'/%3E%3C/svg%3E";
+          const manifest = {
+            name: 'ديوان الذاكرة',
+            short_name: 'ديوان الذاكرة',
+            description: 'حفظ وتثبيت الأبيات الشعرية والقصص والطرائف والحكم بنظام التكرار المتباعد',
+            lang: 'ar',
+            dir: 'rtl',
+            display: 'standalone',
+            background_color: '#F7F2E8',
+            theme_color: '#14453D',
+            icons: [{ src: iconSvg, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }]
+          };
+          const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('link');
+          link.rel = 'manifest';
+          link.href = url;
+          document.head.appendChild(link);
+        } catch (e) {
+          // تجاهل في البيئات التي لا تدعم Blob URLs
+        }
+      }
+
+      /* =========================================
+         6. تحديث لوحة الإحصائيات والفلاتر
+         ========================================= */
+      function getDueItems(typeFilter) {
+        const today = getTodayStr();
+        return state.items.filter(function (item) {
+          const isDue = item.nextReviewDate <= today;
+          const matchesType = (!typeFilter || typeFilter === 'all') ? true : item.type === typeFilter;
+          return isDue && matchesType;
+        });
+      }
+
+      function renderStats() {
+        const total = state.items.length;
+        const mastered = state.items.filter(function (i) { return getMasteryInfo(i.stage).key === 'mastered'; }).length;
+        const narrated = state.items.filter(function (i) { return i.narrated; }).length;
+        const dueCount = getDueItems('all').length;
+        const streak = getActiveStreak();
+        const masteredPct = total ? Math.round((mastered / total) * 100) : 0;
+
+        document.getElementById('stat-total').textContent = total;
+        document.getElementById('stat-narrated-sub').textContent = 'رُوِي منها: ' + narrated;
+
+        document.getElementById('stat-mastered').textContent = mastered;
+        document.getElementById('stat-mastered-pct').textContent = masteredPct + '% من المكتبة';
+
+        document.getElementById('stat-due').textContent = dueCount;
+        const dueCard = document.getElementById('stat-due-card');
+        const dueSub = document.getElementById('stat-due-sub');
+        if (dueCount > 0) {
+          dueCard.classList.add('due-highlight');
+          dueSub.textContent = 'اضغط لبدء ورد اليوم';
+        } else {
+          dueCard.classList.remove('due-highlight');
+          dueSub.textContent = 'أنجزت ورد اليوم ✓';
+        }
+
+        document.getElementById('stat-streak').textContent = streak;
+        const streakSub = document.getElementById('stat-streak-sub');
+        if (state.streak.lastActiveDate === getTodayStr()) {
+          streakSub.textContent = 'أُنجز نشاط اليوم ✓';
+        } else if (streak > 0) {
+          streakSub.textContent = 'حافظ على سلسلتك اليوم';
+        } else {
+          streakSub.textContent = 'ابدأ وردك اليوم';
+        }
+
+        // تحديث شارات التنقل
+        const desktopBadge = document.getElementById('desktop-due-badge');
+        const mobileBadge = document.getElementById('mobile-due-badge');
+        if (dueCount > 0) {
+          desktopBadge.textContent = dueCount;
+          desktopBadge.style.display = 'inline-flex';
+          mobileBadge.textContent = dueCount;
+          mobileBadge.style.display = 'inline-flex';
+        } else {
+          desktopBadge.style.display = 'none';
+          mobileBadge.style.display = 'none';
+        }
+      }
+
+      function populateFilterDropdowns() {
+        const authorSelect = document.getElementById('filter-author');
+        const tagSelect = document.getElementById('filter-tag');
+        const authorsDatalist = document.getElementById('authors-datalist');
+
+        const authors = Array.from(new Set(
+          state.items.map(function (i) { return i.author; }).filter(Boolean)
+        )).sort(function (a, b) { return a.localeCompare(b, 'ar'); });
+
+        const tags = Array.from(new Set(
+          state.items.reduce(function (acc, i) { return acc.concat(i.tags || []); }, [])
+        )).sort(function (a, b) { return a.localeCompare(b, 'ar'); });
+
+        const prevAuthor = uiState.filterAuthor;
+        authorSelect.innerHTML = '<option value="all">كل القائلين والشعراء</option>'
+          + authors.map(function (a) {
+            return '<option value="' + escapeHtml(a) + '">' + escapeHtml(a) + '</option>';
+          }).join('');
+        authorSelect.value = authors.includes(prevAuthor) ? prevAuthor : 'all';
+        uiState.filterAuthor = authorSelect.value;
+
+        const prevTag = uiState.filterTag;
+        tagSelect.innerHTML = '<option value="all">كل الوسوم</option>'
+          + tags.map(function (t) {
+            return '<option value="' + escapeHtml(t) + '">#' + escapeHtml(t) + '</option>';
+          }).join('');
+        tagSelect.value = tags.includes(prevTag) ? prevTag : 'all';
+        uiState.filterTag = tagSelect.value;
+
+        authorsDatalist.innerHTML = authors.map(function (a) {
+          return '<option value="' + escapeHtml(a) + '"></option>';
+        }).join('');
+      }
+
+      /* =========================================
+         7. عرض المكتبة والخزنة
+         ========================================= */
+      function getFilteredItems() {
+        const today = getTodayStr();
+        const q = normalizeArabic(uiState.searchQuery);
+
+        const list = state.items.filter(function (item) {
+          if (uiState.filterType !== 'all' && item.type !== uiState.filterType) return false;
+          if (uiState.filterAuthor !== 'all' && item.author !== uiState.filterAuthor) return false;
+          if (uiState.filterTag !== 'all' && !(item.tags || []).includes(uiState.filterTag)) return false;
+
+          if (uiState.filterStatus !== 'all') {
+            const masteryKey = getMasteryInfo(item.stage).key;
+            if (uiState.filterStatus === 'due' && item.nextReviewDate > today) return false;
+            if (uiState.filterStatus === 'unnarrated' && item.narrated) return false;
+            if (['new', 'learning', 'mastered'].includes(uiState.filterStatus) && masteryKey !== uiState.filterStatus) return false;
+          }
+
+          if (q) {
+            const haystack = normalizeArabic([
+              item.title,
+              item.text,
+              item.author,
+              item.occasion,
+              item.notes,
+              (item.tags || []).join(' ')
+            ].join(' '));
+            if (!haystack.includes(q)) return false;
+          }
+          return true;
+        });
+
+        list.sort(function (a, b) {
+          if (uiState.sortBy === 'newest') {
+            return String(b.createdAt).localeCompare(String(a.createdAt));
+          }
+          if (uiState.sortBy === 'oldest') {
+            return String(a.createdAt).localeCompare(String(b.createdAt));
+          }
+          if (uiState.sortBy === 'alpha') {
+            return a.title.localeCompare(b.title, 'ar');
+          }
+          // المستحق أولاً
+          const aDue = a.nextReviewDate <= today ? 0 : 1;
+          const bDue = b.nextReviewDate <= today ? 0 : 1;
+          if (aDue !== bDue) return aDue - bDue;
+          if (a.nextReviewDate !== b.nextReviewDate) return a.nextReviewDate.localeCompare(b.nextReviewDate);
+          return String(b.createdAt).localeCompare(String(a.createdAt));
+        });
+
+        return list;
+      }
+
+      function getNarrationChallengeHtml(item) {
+        if (item.narrated) {
+          return '<div class="narration-bar done">'
+            + '<span class="narration-hint">✦ أحسنت! ثبّتَّها بالرواية في الواقع.</span>'
+            + '<button type="button" class="btn-narrate done" data-action="toggle-narrate" data-id="' + escapeHtml(item.id) + '">رويتها لشخص ✓</button>'
+            + '</div>';
+        }
+        const hoursSinceCreated = (Date.now() - new Date(item.createdAt).getTime()) / 3600000;
+        const hintText = hoursSinceCreated <= 24
+          ? 'تحدي الـ 24 ساعة: اروِها لشخص اليوم لتثبيتها!'
+          : 'تحدي التثبيت: هل رويتها لشخص في مجلس أو حديث؟';
+
+        return '<div class="narration-bar">'
+          + '<span class="narration-hint">' + escapeHtml(hintText) + '</span>'
+          + '<button type="button" class="btn-narrate" data-action="toggle-narrate" data-id="' + escapeHtml(item.id) + '">رويتها لشخص ✓</button>'
+          + '</div>';
+      }
+
+      function renderLibrary() {
+        populateFilterDropdowns();
+        const items = getFilteredItems();
+        const today = getTodayStr();
+        const container = document.getElementById('library-list');
+
+        const hasFilters = uiState.filterType !== 'all'
+          || uiState.filterAuthor !== 'all'
+          || uiState.filterTag !== 'all'
+          || uiState.filterStatus !== 'all'
+          || uiState.searchQuery.trim() !== '';
+
+        document.getElementById('reset-filters-btn').style.display = hasFilters ? 'inline-flex' : 'none';
+        document.getElementById('results-count').textContent = 'عرض ' + items.length + ' من أصل ' + state.items.length;
+
+        const filterParts = [];
+        if (uiState.filterType !== 'all') filterParts.push(TYPE_META[uiState.filterType].short);
+        if (uiState.filterAuthor !== 'all') filterParts.push(uiState.filterAuthor);
+        if (uiState.filterTag !== 'all') filterParts.push('#' + uiState.filterTag);
+        document.getElementById('active-filter-summary').textContent = filterParts.join(' • ');
+
+        if (state.items.length === 0) {
+          container.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">'
+            + '<div style="font-size:2.2rem;">📜</div>'
+            + '<h3>ديوانك فارغ حالياً</h3>'
+            + '<p>ابدأ بإضافة أول بيت شعري أو قصة طريفة أو مقولة بليغة، أو أضف الأمثلة التراثية من قسم الاستيراد.</p>'
+            + '<button type="button" class="btn btn-primary" data-action="go-editor">إضافة أول درّة</button>'
+            + '</div>';
+          return;
+        }
+
+        if (items.length === 0) {
+          container.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">'
+            + '<div style="font-size:2rem;">🔎</div>'
+            + '<h3>لا توجد نتائج مطابقة</h3>'
+            + '<p>جرّب تعديل كلمة البحث أو مسح الفلاتر المختارة.</p>'
+            + '<button type="button" class="btn btn-secondary" data-action="reset-filters">مسح جميع الفلاتر</button>'
+            + '</div>';
+          return;
+        }
+
+        container.innerHTML = items.map(function (item) {
+          const typeMeta = TYPE_META[item.type] || TYPE_META.quote;
+          const mastery = getMasteryInfo(item.stage);
+          const isDue = item.nextReviewDate <= today;
+
+          const tagsHtml = (item.tags && item.tags.length)
+            ? '<div class="tags-list">' + item.tags.map(function (tag) {
+                return '<button type="button" class="tag-pill" data-action="filter-by-tag" data-tag="' + escapeHtml(tag) + '">#' + escapeHtml(tag) + '</button>';
+              }).join('') + '</div>'
+            : '';
+
+          const metaRows = [];
+          if (item.occasion) {
+            metaRows.push('<div class="meta-row"><strong>الموقف:</strong><span>' + escapeHtml(item.occasion) + '</span></div>');
+          }
+          if (item.notes) {
+            metaRows.push('<div class="meta-row"><strong>إيضاح:</strong><span>' + escapeHtml(item.notes) + '</span></div>');
+          }
+
+          return '<article class="entry-card' + (isDue ? ' is-due' : '') + '">'
+            + '<div class="card-top">'
+            +   '<div class="badges-group">'
+            +     '<span class="badge ' + typeMeta.badgeClass + '">' + escapeHtml(typeMeta.short) + '</span>'
+            +     '<span class="badge ' + mastery.badgeClass + '">' + escapeHtml(mastery.label) + '</span>'
+            +     (isDue ? '<span class="badge badge-due">ورد اليوم</span>' : '')
+            +   '</div>'
+            + '</div>'
+            + '<h2 class="card-title">' + escapeHtml(item.title) + '</h2>'
+            + (item.author ? '<div class="card-author"><span>— ' + escapeHtml(item.author) + '</span></div>' : '')
+            + '<div class="literary-box">' + renderLiteraryTextHtml(item.text, item.type) + '</div>'
+            + (metaRows.length ? '<div class="card-meta-block">' + metaRows.join('') + '</div>' : '')
+            + tagsHtml
+            + getNarrationChallengeHtml(item)
+            + '<div class="card-footer">'
+            +   '<span class="review-schedule">' + escapeHtml(formatDueLabel(item.nextReviewDate)) + '</span>'
+            +   '<div class="card-actions">'
+            +     '<button type="button" class="btn btn-secondary btn-sm" data-action="copy" data-id="' + escapeHtml(item.id) + '" title="نسخ منسّق للمشاركة">نسخ منسّق</button>'
+            +     '<button type="button" class="btn btn-ghost btn-sm" data-action="edit" data-id="' + escapeHtml(item.id) + '" title="تعديل">تعديل</button>'
+            +     '<button type="button" class="btn btn-ghost btn-sm" style="color:var(--danger);" data-action="delete" data-id="' + escapeHtml(item.id) + '" title="حذف">حذف</button>'
+            +   '</div>'
+            + '</div>'
+            + '</article>';
+        }).join('');
+      }
+
+      /* =========================================
+         8. المُختبِر التفاعلي (وضع الاستحضار الذكي)
+         ========================================= */
+      function buildQuizQueue() {
+        let pool = [];
+        if (uiState.quizMode === 'due') {
+          pool = getDueItems(uiState.quizTypeFilter).slice();
+        } else {
+          pool = state.items.filter(function (item) {
+            return uiState.quizTypeFilter === 'all' ? true : item.type === uiState.quizTypeFilter;
+          }).slice();
+        }
+
+        // خلط عشوائي (Fisher-Yates)
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = pool[i];
+          pool[i] = pool[j];
+          pool[j] = temp;
+        }
+
+        uiState.quizQueue = pool.map(function (i) { return i.id; });
+        uiState.quizIndex = 0;
+        uiState.quizRevealed = false;
+        uiState.quizHintShown = false;
+        uiState.quizSessionStats = { fluent: 0, hard: 0, forgot: 0 };
+        renderQuiz();
+      }
+
+      function getSmartPrompt(item) {
+        const lines = String(item.text || '').split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+        if (item.type === 'poetry' && lines.length > 0) {
+          const firstPair = splitHemistich(lines[0]);
+          const verseCountLabel = lines.length === 1
+            ? 'بيت واحد'
+            : (lines.length === 2 ? 'بيتان' : lines.length + (lines.length <= 10 ? ' أبيات' : ' بيتاً'));
+
+          if (firstPair) {
+            return {
+              cueLabel: 'استحضر عجز البيت وبقية المقطوعة (' + verseCountLabel + ')',
+              promptText: firstPair[0],
+              showEllipsis: true
+            };
+          }
+          return {
+            cueLabel: 'استحضر النص الشعري من العنوان (' + verseCountLabel + ')',
+            promptText: item.title,
+            showEllipsis: true
+          };
+        }
+
+        const cueType = item.type === 'story' ? 'استحضر تفاصيل القصة والطرفة من السطر المفتاحي' : 'استحضر نص المقولة والحكمة من السطر المفتاحي';
+        return {
+          cueLabel: cueType,
+          promptText: item.title,
+          showEllipsis: true
+        };
+      }
+
+      function computeNextSchedule(stage, rating) {
+        const currentStage = Math.max(0, Number(stage) || 0);
+        if (rating === 'fluent') {
+          const intervalIndex = Math.min(currentStage, SRS_INTERVALS.length - 1);
+          const days = SRS_INTERVALS[intervalIndex];
+          const nextStage = Math.min(currentStage + 1, SRS_INTERVALS.length);
+          return { nextStage: nextStage, days: days };
+        }
+        if (rating === 'hard') {
+          // تقصير المدة دون تصفير كامل للمراحل المتقدمة
+          const reducedStage = Math.max(1, currentStage);
+          const currentIdx = Math.min(Math.max(0, currentStage - 1), SRS_INTERVALS.length - 1);
+          const baseDays = SRS_INTERVALS[currentIdx];
+          const days = Math.max(1, Math.floor(baseDays / 2));
+          return { nextStage: Math.min(reducedStage, 3), days: days };
+        }
+        // نسيتها -> تعاد لمراجعة الغد وتعود لمرحلة جديد
+        return { nextStage: 0, days: 1 };
+      }
+
+      function rateCurrentQuizItem(rating) {
+        const itemId = uiState.quizQueue[uiState.quizIndex];
+        const item = state.items.find(function (i) { return i.id === itemId; });
+        if (!item) return;
+
+        const schedule = computeNextSchedule(item.stage, rating);
+        item.stage = schedule.nextStage;
+        item.nextReviewDate = addDaysStr(getTodayStr(), schedule.days);
+        item.reviewCount = (Number(item.reviewCount) || 0) + 1;
+
+        recordDailyActivity();
+        saveState();
+        renderStats();
+
+        uiState.quizSessionStats[rating] += 1;
+        uiState.quizIndex += 1;
+        uiState.quizRevealed = false;
+        uiState.quizHintShown = false;
+
+        if (rating === 'fluent') {
+          showToast('رائع! أُجّلت المراجعة القادمة ' + formatArabicInterval(schedule.days));
+        } else if (rating === 'hard') {
+          showToast('جيد! ستُعرض مجدداً ' + formatArabicInterval(schedule.days));
+        } else {
+          showToast('لا بأس، أُعيدت لمراجعة الغد لترسخ في الذاكرة.');
+        }
+
+        renderQuiz();
+      }
+
+      function renderQuiz() {
+        const stageEl = document.getElementById('quiz-stage');
+
+        // تحديث أزرار وضع الاختبار
+        document.getElementById('quiz-mode-due').classList.toggle('active', uiState.quizMode === 'due');
+        document.getElementById('quiz-mode-random').classList.toggle('active', uiState.quizMode === 'random');
+
+        if (state.items.length === 0) {
+          stageEl.innerHTML = '<div class="empty-state">'
+            + '<div style="font-size:2.2rem;">🧠</div>'
+            + '<h3>المكتبة فارغة</h3>'
+            + '<p>أضف بعض الأبيات أو القصص أولاً لتتمكن من استخدام المُختبِر التفاعلي.</p>'
+            + '<button type="button" class="btn btn-primary" data-action="go-editor">إضافة عنصر جديد</button>'
+            + '</div>';
+          return;
+        }
+
+        if (uiState.quizQueue.length === 0) {
+          if (uiState.quizMode === 'due') {
+            stageEl.innerHTML = '<div class="empty-state">'
+              + '<div style="font-size:2.4rem;">🌿</div>'
+              + '<h3>أحسنت! لا توجد مراجعات مستحقة الآن</h3>'
+              + '<p>أتممت ورد الاستحضار اليومي بالكامل. يمكنك تنشيط ذاكرتك بجولة مراجعة عشوائية من كامل مكتبتك.</p>'
+              + '<button type="button" class="btn btn-gold" data-action="switch-quiz-random">بدء مراجعة عشوائية</button>'
+              + '</div>';
+          } else {
+            stageEl.innerHTML = '<div class="empty-state">'
+              + '<div style="font-size:2rem;">📚</div>'
+              + '<h3>لا توجد عناصر في هذا التصنيف</h3>'
+              + '<p>اختر «كل الأنواع» أو أضف عناصر جديدة في هذا التصنيف.</p>'
+              + '</div>';
+          }
+          return;
+        }
+
+        // انتهاء الجلسة
+        if (uiState.quizIndex >= uiState.quizQueue.length) {
+          const stats = uiState.quizSessionStats;
+          stageEl.innerHTML = '<div class="empty-state">'
+            + '<div style="font-size:2.5rem;">✦</div>'
+            + '<h3>أتممت جلسة الاستحضار بنجاح!</h3>'
+            + '<p>راجعت <strong>' + uiState.quizQueue.length + '</strong> عنصر: '
+            + 'بطلاقة (<strong>' + stats.fluent + '</strong>) • '
+            + 'بصعوبة (<strong>' + stats.hard + '</strong>) • '
+            + 'نسيتها (<strong>' + stats.forgot + '</strong>)</p>'
+            + '<div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">'
+            +   '<button type="button" class="btn btn-gold" data-action="switch-quiz-random">جولة عشوائية إضافية</button>'
+            +   '<button type="button" class="btn btn-secondary" data-action="go-library">العودة إلى المكتبة</button>'
+            + '</div>'
+            + '</div>';
+          return;
+        }
+
+        const itemId = uiState.quizQueue[uiState.quizIndex];
+        const item = state.items.find(function (i) { return i.id === itemId; });
+        if (!item) {
+          uiState.quizIndex += 1;
+          renderQuiz();
+          return;
+        }
+
+        const typeMeta = TYPE_META[item.type] || TYPE_META.quote;
+        const mastery = getMasteryInfo(item.stage);
+        const smart = getSmartPrompt(item);
+        const total = uiState.quizQueue.length;
+        const currentNum = uiState.quizIndex + 1;
+        const progressPct = Math.round(((uiState.quizIndex) / total) * 100);
+
+        const fluentPreview = computeNextSchedule(item.stage, 'fluent');
+        const hardPreview = computeNextSchedule(item.stage, 'hard');
+        const forgotPreview = computeNextSchedule(item.stage, 'forgot');
+
+        let html = '<div class="quiz-progress-wrap">'
+          + '<div class="quiz-progress-meta">'
+          +   '<span>البطاقة ' + currentNum + ' من ' + total + '</span>'
+          +   '<span>' + (uiState.quizMode === 'due' ? 'ورد اليوم المستحق' : 'مراجعة عشوائية') + '</span>'
+          + '</div>'
+          + '<div class="progress-track"><div class="progress-fill" style="width:' + progressPct + '%;"></div></div>'
+          + '</div>';
+
+        html += '<div class="flashcard">'
+          + '<div class="card-top" style="margin-bottom:12px;">'
+          +   '<div class="badges-group">'
+          +     '<span class="badge ' + typeMeta.badgeClass + '">' + escapeHtml(typeMeta.short) + '</span>'
+          +     '<span class="badge ' + mastery.badgeClass + '">' + escapeHtml(mastery.label) + '</span>'
+          +   '</div>'
+          +   '<span class="field-help">مرات المراجعة: ' + item.reviewCount + '</span>'
+          + '</div>'
+          + '<div class="flashcard-cue-label">✦ ' + escapeHtml(smart.cueLabel) + '</div>'
+          + '<div class="flashcard-prompt">'
+          +   escapeHtml(smart.promptText)
+          +   (!uiState.quizRevealed && smart.showEllipsis ? '<span class="hidden-ellipsis">• • • • •</span>' : '')
+          + '</div>'
+          + (item.author ? '<div class="flashcard-author">القائل / المصدر: ' + escapeHtml(item.author) + '</div>' : '');
+
+        if (!uiState.quizRevealed) {
+          if (item.occasion && uiState.quizHintShown) {
+            html += '<div class="hint-box"><strong>تلميح الموقف:</strong> ' + escapeHtml(item.occasion) + '</div>';
+          }
+          html += '<div class="reveal-section">'
+            + '<div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">'
+            +   '<button type="button" class="btn btn-primary" id="quiz-reveal-btn" style="min-width:200px; padding:12px 24px;">إظهار الإجابة</button>'
+            +   (item.occasion && !uiState.quizHintShown ? '<button type="button" class="btn btn-secondary" id="quiz-hint-btn">تلميح الموقف</button>' : '')
+            + '</div>'
+            + '<div class="shortcut-hint">اختصار لوحة المفاتيح: اضغط مسافة (Space) لإظهار الإجابة</div>'
+            + '</div>';
+        } else {
+          html += '<div class="answer-panel">'
+            + '<div class="literary-box">' + renderLiteraryTextHtml(item.text, item.type) + '</div>'
+            + '<div class="card-meta-block" style="margin-top:12px;">'
+            +   (item.occasion ? '<div class="meta-row"><strong>الموقف المناسب:</strong><span>' + escapeHtml(item.occasion) + '</span></div>' : '')
+            +   (item.notes ? '<div class="meta-row"><strong>شرح وملاحظات:</strong><span>' + escapeHtml(item.notes) + '</span></div>' : '')
+            + '</div>'
+            + '<div style="margin-top:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">'
+            +   '<button type="button" class="btn-narrate' + (item.narrated ? ' done' : '') + '" data-action="toggle-narrate" data-id="' + escapeHtml(item.id) + '">'
+            +     (item.narrated ? 'رويتها لشخص ✓' : 'علّمها: رويتها لشخص ✓')
+            +   '</button>'
+            +   '<button type="button" class="btn btn-secondary btn-sm" data-action="copy" data-id="' + escapeHtml(item.id) + '">نسخ منسّق</button>'
+            + '</div>'
+            + '<div class="rating-prompt">كيف كان استحضارك للنص؟</div>'
+            + '<div class="rating-buttons">'
+            +   '<button type="button" class="rate-btn fluent" data-rate="fluent"><span>تذكرتها بطلاقة</span><small>' + escapeHtml(formatArabicInterval(fluentPreview.days)) + '</small></button>'
+            +   '<button type="button" class="rate-btn hard" data-rate="hard"><span>تذكرتها بصعوبة</span><small>' + escapeHtml(formatArabicInterval(hardPreview.days)) + '</small></button>'
+            +   '<button type="button" class="rate-btn forgot" data-rate="forgot"><span>نسيتها</span><small>' + escapeHtml(formatArabicInterval(forgotPreview.days)) + '</small></button>'
+            + '</div>'
+            + '<div class="shortcut-hint">اختصارات التقييم: (1) بطلاقة • (2) بصعوبة • (3) نسيتها</div>'
+            + '</div>';
+        }
+
+        html += '</div>';
+        stageEl.innerHTML = html;
+      }
+
+      /* =========================================
+         9. نموذج الإضافة والتعديل ومعاينة الشعر
+         ========================================= */
+      function setEditorType(type) {
+        document.getElementById('item-type').value = type;
+        document.querySelectorAll('#form-type-selector .type-option').forEach(function (btn) {
+          btn.classList.toggle('selected', btn.getAttribute('data-value') === type);
+        });
+        document.getElementById('insert-shatr-btn').style.display = type === 'poetry' ? 'inline-flex' : 'none';
+        updatePoetryLivePreview();
+      }
+
+      function updatePoetryLivePreview() {
+        const type = document.getElementById('item-type').value;
+        const text = document.getElementById('item-text').value.trim();
+        const box = document.getElementById('poetry-live-preview');
+        const content = document.getElementById('poetry-live-preview-content');
+
+        const hasSeparator = /\*{3}|\.{3}|…/.test(text);
+        if (text && (type === 'poetry' || hasSeparator)) {
+          content.innerHTML = renderLiteraryTextHtml(text, 'poetry');
+          box.style.display = 'block';
+        } else {
+          box.style.display = 'none';
+        }
+      }
+
+      function resetEditorForm() {
+        uiState.editingId = null;
+        document.getElementById('item-id').value = '';
+        document.getElementById('item-title').value = '';
+        document.getElementById('item-author').value = '';
+        document.getElementById('item-text').value = '';
+        document.getElementById('item-tags').value = '';
+        document.getElementById('item-occasion').value = '';
+        document.getElementById('item-notes').value = '';
+        setEditorType('poetry');
+
+        document.getElementById('editor-heading').textContent = 'إضافة درّة جديدة إلى الديوان';
+        document.getElementById('editor-subtitle').textContent = 'أضف بيتاً شعرياً أو قصة طريفة أو مقولة بليغة لتدخل مباشرة في جدول التكرار المتباعد.';
+        document.getElementById('save-item-btn').textContent = 'حفظ في الديوان';
+        document.getElementById('cancel-edit-btn').style.display = 'none';
+        document.getElementById('desktop-editor-tab-label').textContent = 'إضافة جديدة';
+      }
+
+      function openEditItem(id) {
+        const item = state.items.find(function (i) { return i.id === id; });
+        if (!item) return;
+
+        uiState.editingId = item.id;
+        document.getElementById('item-id').value = item.id;
+        document.getElementById('item-title').value = item.title;
+        document.getElementById('item-author').value = item.author;
+        document.getElementById('item-text').value = item.text;
+        document.getElementById('item-tags').value = (item.tags || []).join('، ');
+        document.getElementById('item-occasion').value = item.occasion;
+        document.getElementById('item-notes').value = item.notes;
+        setEditorType(item.type);
+
+        document.getElementById('editor-heading').textContent = 'تعديل العنصر المحفوظ';
+        document.getElementById('editor-subtitle').textContent = 'عدّل النص أو الوسوم مع الحفاظ على سجل المراجعة ومستوى التثبيت الحالي.';
+        document.getElementById('save-item-btn').textContent = 'حفظ التعديلات';
+        document.getElementById('cancel-edit-btn').style.display = 'inline-flex';
+        document.getElementById('desktop-editor-tab-label').textContent = 'تعديل عنصر';
+
+        switchView('editor');
+        document.getElementById('item-title').focus();
+      }
+
+      function handleFormSubmit(e) {
+        e.preventDefault();
+        const type = document.getElementById('item-type').value;
+        const title = document.getElementById('item-title').value.trim();
+        const author = document.getElementById('item-author').value.trim();
+        const text = document.getElementById('item-text').value.trim();
+        const tags = parseTagsInput(document.getElementById('item-tags').value);
+        const occasion = document.getElementById('item-occasion').value.trim();
+        const notes = document.getElementById('item-notes').value.trim();
+
+        if (!title) {
+          showToast('يرجى إدخال العنوان أو السطر المفتاحي.');
+          document.getElementById('item-title').focus();
+          return;
+        }
+        if (!text) {
+          showToast('يرجى إدخال النص الكامل.');
+          document.getElementById('item-text').focus();
+          return;
+        }
+
+        if (uiState.editingId) {
+          const existing = state.items.find(function (i) { return i.id === uiState.editingId; });
+          if (existing) {
+            existing.type = type;
+            existing.title = title;
+            existing.author = author;
+            existing.text = text;
+            existing.tags = tags;
+            existing.occasion = occasion;
+            existing.notes = notes;
+            saveState();
+            showToast('تم حفظ التعديلات بنجاح ✓');
+          }
+        } else {
+          const newItem = {
+            id: generateId(),
+            type: type,
+            title: title,
+            author: author,
+            text: text,
+            tags: tags,
+            occasion: occasion,
+            notes: notes,
+            stage: 0,
+            nextReviewDate: getTodayStr(),
+            reviewCount: 0,
+            narrated: false,
+            narratedAt: null,
+            createdAt: new Date().toISOString()
+          };
+          state.items.unshift(newItem);
+          recordDailyActivity();
+          saveState();
+          showToast('تمت الإضافة إلى ديوانك بنجاح ✦');
+        }
+
+        resetEditorForm();
+        renderStats();
+        renderLibrary();
+        switchView('library');
+      }
+
+      /* =========================================
+         10. الاستيراد المجمع (Bulk Import) والنسخ الاحتياطي
+         ========================================= */
+      function detectTypeFromArabic(rawType, text) {
+        const norm = normalizeArabic(rawType || '');
+        if (norm.includes('شعر') || norm.includes('بيت') || norm === 'poetry') return 'poetry';
+        if (norm.includes('قص') || norm.includes('طرف') || norm === 'story') return 'story';
+        if (norm.includes('مقول') || norm.includes('حكم') || norm === 'quote') return 'quote';
+        if (/\*{3}|\.{3}|…/.test(text || '')) return 'poetry';
+        return (text && text.length > 180) ? 'story' : 'quote';
+      }
+
+      function makeAutoTitle(text, type) {
+        const firstLine = String(text || '').split(/\r?\n/)[0].trim();
+        if (type === 'poetry') {
+          const pair = splitHemistich(firstLine);
+          if (pair) return pair[0];
+        }
+        const words = firstLine.split(/\s+/).filter(Boolean);
+        return words.length > 7 ? words.slice(0, 7).join(' ') + '...' : firstLine;
+      }
+
+      function parseBulkInput(rawText) {
+        const trimmed = String(rawText || '').trim();
+        if (!trimmed) return [];
+
+        // 1) محاولة JSON أولاً
+        if (trimmed.startsWith('[') || trimmed.startsWith('{')) {
+          try {
+            const parsed = JSON.parse(trimmed);
+            const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.items) ? parsed.items : [parsed]);
+            return arr.map(function (obj) {
+              const text = String(obj.text || '').trim();
+              if (!text) return null;
+              const type = detectTypeFromArabic(obj.type, text);
+              return sanitizeItem({
+                type: type,
+                title: String(obj.title || '').trim() || makeAutoTitle(text, type),
+                text: text,
+                author: obj.author || '',
+                tags: obj.tags || [],
+                occasion: obj.occasion || '',
+                notes: obj.notes || ''
+              });
+            }).filter(Boolean);
+          } catch (e) {
+            // إذا فشل JSON نكمل للمحلل النصي
+          }
+        }
+
+        // 2) صيغة الكتل المفصولة بـ === أو حقول مسماة
+        const hasBlockMarkers = trimmed.includes('===') || /^(?:العنوان|النص|النوع|القائل)\s*:/m.test(trimmed);
+        if (hasBlockMarkers) {
+          const blocks = trimmed.split(/\n\s*===\s*\n|\n?===\n?/).map(function (b) { return b.trim(); }).filter(Boolean);
+          const results = [];
+          blocks.forEach(function (block) {
+            const data = { type: '', title: '', text: '', author: '', tags: '', occasion: '', notes: '' };
+            const lines = block.split(/\r?\n/);
+            let currentField = null;
+
+            lines.forEach(function (line) {
+              const match = line.match(/^\s*(النوع|العنوان|السطر المفتاحي|النص|القائل|الشاعر|المصدر|الوسوم|الموقف|ملاحظة|ملاحظات|شرح)\s*[:：]\s*(.*)$/);
+              if (match) {
+                const key = match[1];
+                const val = match[2].trim();
+                if (key === 'النوع') { currentField = 'type'; data.type = val; }
+                else if (key === 'العنوان' || key === 'السطر المفتاحي') { currentField = 'title'; data.title = val; }
+                else if (key === 'النص') { currentField = 'text'; data.text = val; }
+                else if (key === 'القائل' || key === 'الشاعر' || key === 'المصدر') { currentField = 'author'; data.author = val; }
+                else if (key === 'الوسوم') { currentField = 'tags'; data.tags = val; }
+                else if (key === 'الموقف') { currentField = 'occasion'; data.occasion = val; }
+                else { currentField = 'notes'; data.notes = val; }
+              } else if (currentField === 'text' || currentField === 'notes') {
+                data[currentField] = data[currentField] ? (data[currentField] + '\n' + line.trim()) : line.trim();
+              } else if (!currentField && line.trim()) {
+                data.text = data.text ? (data.text + '\n' + line.trim()) : line.trim();
+              }
+            });
+
+            if (data.text.trim()) {
+              const type = detectTypeFromArabic(data.type, data.text);
+              results.push(sanitizeItem({
+                type: type,
+                title: data.title.trim() || makeAutoTitle(data.text, type),
+                text: data.text.trim(),
+                author: data.author.trim(),
+                tags: parseTagsInput(data.tags),
+                occasion: data.occasion.trim(),
+                notes: data.notes.trim()
+              }));
+            }
+          });
+          return results;
+        }
+
+        // 3) صيغة السطر السريع: النص | القائل | الوسوم | الموقف
+        const lines = trimmed.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+        return lines.map(function (line) {
+          const parts = line.split('|').map(function (p) { return p.trim(); });
+          const text = parts[0];
+          if (!text) return null;
+          const author = parts[1] || '';
+          const tags = parseTagsInput(parts[2] || '');
+          const occasion = parts[3] || '';
+          const type = detectTypeFromArabic('', text);
+          return sanitizeItem({
+            type: type,
+            title: makeAutoTitle(text, type),
+            text: text,
+            author: author,
+            tags: tags,
+            occasion: occasion,
+            notes: ''
+          });
+        }).filter(Boolean);
+      }
+
+      function renderBulkPreview() {
+        const raw = document.getElementById('bulk-input').value;
+        const parsed = parseBulkInput(raw);
+        uiState.bulkParsed = parsed;
+
+        const saveBtn = document.getElementById('bulk-save-btn');
+        const statusEl = document.getElementById('bulk-status-text');
+        const listEl = document.getElementById('bulk-preview-container');
+
+        saveBtn.disabled = parsed.length === 0;
+        saveBtn.textContent = 'حفظ العناصر المستوردة (' + parsed.length + ')';
+
+        if (!raw.trim()) {
+          statusEl.textContent = 'اكتب أو الصق المحتوى لمعاينته فوراً قبل الحفظ.';
+          listEl.innerHTML = '';
+          return;
+        }
+
+        if (parsed.length === 0) {
+          statusEl.textContent = 'لم يتم التعرّف على عناصر صالحة؛ تأكد من تنسيق النص أو JSON.';
+          listEl.innerHTML = '';
+          return;
+        }
+
+        statusEl.textContent = 'تم التعرّف على ' + parsed.length + ' عنصر جاهز للحفظ:';
+        listEl.innerHTML = parsed.map(function (item, idx) {
+          const typeMeta = TYPE_META[item.type] || TYPE_META.quote;
+          return '<div class="bulk-preview-item">'
+            + '<div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:4px;">'
+            +   '<strong>' + (idx + 1) + '. ' + escapeHtml(item.title) + '</strong>'
+            +   '<span class="badge ' + typeMeta.badgeClass + '">' + escapeHtml(typeMeta.short) + '</span>'
+            + '</div>'
+            + '<div style="font-family:var(--font-lit); font-size:1.05rem; color:var(--text-primary);">' + renderLiteraryTextHtml(item.text, item.type) + '</div>'
+            + (item.author ? '<div class="field-help" style="margin-top:4px;">القائل: ' + escapeHtml(item.author) + (item.tags.length ? ' • الوسوم: ' + escapeHtml(item.tags.join('، ')) : '') + '</div>' : '')
+            + '</div>';
+        }).join('');
+      }
+
+      function exportBackupJson() {
+        const payload = {
+          app: 'ديوان الذاكرة',
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          streak: state.streak,
+          items: state.items
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'diwan-al-dhakira-backup-' + getTodayStr() + '.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        showToast('تم تصدير النسخة الاحتياطية بنجاح ✓');
+      }
+
+      function handleBackupImportFile(file) {
+        if (!file) return;
+        const modeInput = document.querySelector('input[name="restore-mode"]:checked');
+        const mode = modeInput ? modeInput.value : 'merge';
+
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            const rawItems = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.items) ? parsed.items : null);
+            if (!rawItems) {
+              showToast('ملف JSON غير صالح؛ لا يحتوي على قائمة محفوظات.');
+              return;
+            }
+            const cleanItems = rawItems.map(sanitizeItem).filter(function (i) { return i.text.length > 0; });
+
+            if (mode === 'replace') {
+              openConfirmModal(
+                'استبدال المكتبة بالكامل',
+                'سيتم استبدال جميع عناصر مكتبتك الحالية (' + state.items.length + ') بمحتوى النسخة الاحتياطية (' + cleanItems.length + ' عنصر). هل تريد المتابعة؟',
+                function () {
+                  state.items = cleanItems;
+                  if (parsed && parsed.streak && typeof parsed.streak.count === 'number') {
+                    state.streak = parsed.streak;
+                  }
+                  saveState();
+                  renderAll();
+                  showToast('تم استعادة النسخة الاحتياطية بالكامل (' + cleanItems.length + ' عنصر).');
+                }
+              );
+            } else {
+              // الدمج الذكي
+              const existingFingerprints = new Set(state.items.map(function (i) {
+                return normalizeArabic(i.title) + '::' + normalizeArabic(i.text);
+              }));
+              const existingIds = new Set(state.items.map(function (i) { return i.id; }));
+
+              let added = 0;
+              let skipped = 0;
+              cleanItems.forEach(function (item) {
+                const fp = normalizeArabic(item.title) + '::' + normalizeArabic(item.text);
+                if (existingIds.has(item.id) || existingFingerprints.has(fp)) {
+                  skipped += 1;
+                } else {
+                  state.items.unshift(item);
+                  existingIds.add(item.id);
+                  existingFingerprints.add(fp);
+                  added += 1;
+                }
+              });
+
+              saveState();
+              renderAll();
+              showToast('تم الدمج بنجاح: أُضيف ' + added + ' عنصر' + (skipped ? ' وتُجوهل ' + skipped + ' مكرّر.' : '.'));
+            }
+          } catch (err) {
+            showToast('تعذّر قراءة الملف؛ تأكد من أنه ملف JSON سليم.');
+          }
+        };
+        reader.readAsText(file, 'UTF-8');
+      }
+
+      function updateStorageInfo() {
+        const el = document.getElementById('storage-info-text');
+        if (!el) return;
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY) || '';
+          const kb = (new Blob([raw]).size / 1024).toFixed(1);
+          el.textContent = 'حجم التخزين المحلي المستخدم: ' + kb + ' كيلوبايت (' + state.items.length + ' عنصر).';
+        } catch (e) {
+          el.textContent = 'التخزين المحلي نشط.';
+        }
+      }
+
+      /* =========================================
+         11. نافذة درّة عشوائية ونافذة التأكيد
+         ========================================= */
+      function openRandomGem(excludeId) {
+        if (state.items.length === 0) {
+          showToast('المكتبة فارغة حالياً؛ أضف عناصر لتستمتع بالدرر العشوائية.');
+          return;
+        }
+        let pool = state.items;
+        if (state.items.length > 1 && excludeId) {
+          pool = state.items.filter(function (i) { return i.id !== excludeId; });
+        }
+        const gem = pool[Math.floor(Math.random() * pool.length)];
+        uiState.currentGemId = gem.id;
+        renderGemModal(gem);
+        document.getElementById('gem-modal').classList.add('open');
+      }
+
+      function renderGemModal(item) {
+        const typeMeta = TYPE_META[item.type] || TYPE_META.quote;
+        const mastery = getMasteryInfo(item.stage);
+        const body = document.getElementById('gem-modal-body');
+
+        body.innerHTML = '<div class="badges-group" style="margin-bottom:10px;">'
+          + '<span class="badge ' + typeMeta.badgeClass + '">' + escapeHtml(typeMeta.short) + '</span>'
+          + '<span class="badge ' + mastery.badgeClass + '">' + escapeHtml(mastery.label) + '</span>'
+          + '</div>'
+          + '<h3 class="card-title" style="margin-bottom:6px;">' + escapeHtml(item.title) + '</h3>'
+          + (item.author ? '<div class="card-author" style="margin:0 0 12px;">— ' + escapeHtml(item.author) + '</div>' : '')
+          + '<div class="literary-box" style="margin-bottom:12px;">' + renderLiteraryTextHtml(item.text, item.type) + '</div>'
+          + (item.occasion ? '<div class="meta-row" style="font-size:0.86rem; margin-bottom:6px;"><strong>الموقف المناسب:</strong><span>' + escapeHtml(item.occasion) + '</span></div>' : '')
+          + (item.notes ? '<div class="meta-row" style="font-size:0.86rem; margin-bottom:10px;"><strong>شرح وملاحظات:</strong><span>' + escapeHtml(item.notes) + '</span></div>' : '')
+          + getNarrationChallengeHtml(item);
+      }
+
+      let pendingConfirmCallback = null;
+
+      function openConfirmModal(title, message, onConfirm) {
+        document.getElementById('confirm-modal-title').textContent = title;
+        document.getElementById('confirm-modal-message').textContent = message;
+        pendingConfirmCallback = onConfirm;
+        document.getElementById('confirm-modal').classList.add('open');
+      }
+
+      function closeConfirmModal() {
+        document.getElementById('confirm-modal').classList.remove('open');
+        pendingConfirmCallback = null;
+      }
+
+      /* =========================================
+         12. التنقل بين الأقسام وربط الأحداث
+         ========================================= */
+      function switchView(viewName) {
+        uiState.currentView = viewName;
+        document.querySelectorAll('.view-section').forEach(function (sec) {
+          sec.classList.toggle('active', sec.id === 'view-' + viewName);
+        });
+        document.querySelectorAll('.nav-tab, .mobile-nav-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-view') === viewName);
+        });
+
+        if (viewName === 'quiz') {
+          buildQuizQueue();
+        } else if (viewName === 'library') {
+          renderLibrary();
+        } else if (viewName === 'tools') {
+          updateStorageInfo();
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function toggleItemNarration(id) {
+        const item = state.items.find(function (i) { return i.id === id; });
+        if (!item) return;
+        item.narrated = !item.narrated;
+        item.narratedAt = item.narrated ? new Date().toISOString() : null;
+        if (item.narrated) {
+          recordDailyActivity();
+          showToast('أحسنت! رواية العلم والأدب من أثبت طرق حفظه ✦');
+        }
+        saveState();
+        renderStats();
+        renderLibrary();
+        if (uiState.currentView === 'quiz') renderQuiz();
+        if (uiState.currentGemId === id && document.getElementById('gem-modal').classList.contains('open')) {
+          renderGemModal(item);
+        }
+      }
+
+      function renderAll() {
+        renderStats();
+        renderLibrary();
+        updateStorageInfo();
+        if (uiState.currentView === 'quiz') {
+          buildQuizQueue();
+        }
+      }
+
+      function bindEvents() {
+        // التنقل الرئيسي (الكمبيوتر والموبايل)
+        document.querySelectorAll('.nav-tab, .mobile-nav-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const view = btn.getAttribute('data-view');
+            if (view === 'editor' && !uiState.editingId) {
+              resetEditorForm();
+            }
+            switchView(view);
+          });
+        });
+
+        document.getElementById('brand-home-btn').addEventListener('click', function () {
+          switchView('library');
+        });
+
+        document.getElementById('open-new-item-btn').addEventListener('click', function () {
+          resetEditorForm();
+          switchView('editor');
+        });
+
+        // النقر على بطاقة ورد اليوم
+        const dueCard = document.getElementById('stat-due-card');
+        dueCard.addEventListener('click', function () {
+          uiState.quizMode = getDueItems('all').length > 0 ? 'due' : 'random';
+          switchView('quiz');
+        });
+        dueCard.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            dueCard.click();
+          }
+        });
+
+        // تبديل الوضع الليلي والنهاري
+        document.getElementById('theme-toggle-btn').addEventListener('click', function () {
+          const current = document.documentElement.getAttribute('data-theme');
+          applyTheme(current === 'dark' ? 'light' : 'dark');
+        });
+
+        // درّة عشوائية
+        document.getElementById('random-gem-btn').addEventListener('click', function () {
+          openRandomGem(null);
+        });
+        document.getElementById('next-gem-btn').addEventListener('click', function () {
+          openRandomGem(uiState.currentGemId);
+        });
+        document.getElementById('copy-gem-btn').addEventListener('click', function () {
+          const item = state.items.find(function (i) { return i.id === uiState.currentGemId; });
+          if (item) copyTextToClipboard(formatForCopy(item));
+        });
+        document.getElementById('close-gem-modal').addEventListener('click', function () {
+          document.getElementById('gem-modal').classList.remove('open');
+        });
+        document.getElementById('done-gem-btn').addEventListener('click', function () {
+          document.getElementById('gem-modal').classList.remove('open');
+        });
+        document.getElementById('gem-modal').addEventListener('click', function (e) {
+          if (e.target === this) this.classList.remove('open');
+        });
+        document.getElementById('gem-modal-body').addEventListener('click', function (e) {
+          const btn = e.target.closest('[data-action="toggle-narrate"]');
+          if (btn) toggleItemNarration(btn.getAttribute('data-id'));
+        });
+
+        // نافذة التأكيد
+        document.getElementById('close-confirm-modal').addEventListener('click', closeConfirmModal);
+        document.getElementById('confirm-cancel-btn').addEventListener('click', closeConfirmModal);
+        document.getElementById('confirm-ok-btn').addEventListener('click', function () {
+          const cb = pendingConfirmCallback;
+          closeConfirmModal();
+          if (typeof cb === 'function') cb();
+        });
+        document.getElementById('confirm-modal').addEventListener('click', function (e) {
+          if (e.target === this) closeConfirmModal();
+        });
+
+        // البحث والفلاتر
+        document.getElementById('search-input').addEventListener('input', function (e) {
+          uiState.searchQuery = e.target.value;
+          renderLibrary();
+        });
+
+        document.getElementById('type-filter-chips').addEventListener('click', function (e) {
+          const btn = e.target.closest('[data-type]');
+          if (!btn) return;
+          uiState.filterType = btn.getAttribute('data-type');
+          document.querySelectorAll('#type-filter-chips .chip').forEach(function (c) {
+            c.classList.toggle('active', c === btn);
+          });
+          renderLibrary();
+        });
+
+        document.getElementById('filter-author').addEventListener('change', function (e) {
+          uiState.filterAuthor = e.target.value;
+          renderLibrary();
+        });
+
+        document.getElementById('filter-tag').addEventListener('change', function (e) {
+          uiState.filterTag = e.target.value;
+          renderLibrary();
+        });
+
+        document.getElementById('filter-status').addEventListener('change', function (e) {
+          uiState.filterStatus = e.target.value;
+          renderLibrary();
+        });
+
+        document.getElementById('sort-select').addEventListener('change', function (e) {
+          uiState.sortBy = e.target.value;
+          renderLibrary();
+        });
+
+        function clearAllFilters() {
+          uiState.filterType = 'all';
+          uiState.filterAuthor = 'all';
+          uiState.filterTag = 'all';
+          uiState.filterStatus = 'all';
+          uiState.searchQuery = '';
+          document.getElementById('search-input').value = '';
+          document.getElementById('filter-author').value = 'all';
+          document.getElementById('filter-tag').value = 'all';
+          document.getElementById('filter-status').value = 'all';
+          document.querySelectorAll('#type-filter-chips .chip').forEach(function (c) {
+            c.classList.toggle('active', c.getAttribute('data-type') === 'all');
+          });
+          renderLibrary();
+        }
+
+        document.getElementById('reset-filters-btn').addEventListener('click', clearAllFilters);
+
+        // تفويض أحداث بطاقات المكتبة
+        document.getElementById('library-list').addEventListener('click', function (e) {
+          const target = e.target.closest('[data-action]');
+          if (!target) return;
+          const action = target.getAttribute('data-action');
+          const id = target.getAttribute('data-id');
+
+          if (action === 'copy') {
+            const item = state.items.find(function (i) { return i.id === id; });
+            if (item) copyTextToClipboard(formatForCopy(item));
+          } else if (action === 'edit') {
+            openEditItem(id);
+          } else if (action === 'delete') {
+            const item = state.items.find(function (i) { return i.id === id; });
+            if (!item) return;
+            openConfirmModal(
+              'حذف عنصر من الديوان',
+              'هل أنت متأكد من حذف «' + item.title + '»؟ لا يمكن التراجع عن هذا الإجراء.',
+              function () {
+                state.items = state.items.filter(function (i) { return i.id !== id; });
+                saveState();
+                renderStats();
+                renderLibrary();
+                showToast('تم الحذف من الديوان.');
+              }
+            );
+          } else if (action === 'toggle-narrate') {
+            toggleItemNarration(id);
+          } else if (action === 'filter-by-tag') {
+            const tag = target.getAttribute('data-tag');
+            uiState.filterTag = tag;
+            document.getElementById('filter-tag').value = tag;
+            renderLibrary();
+            showToast('تمت التصفية حسب الوسم: #' + tag);
+          } else if (action === 'go-editor') {
+            resetEditorForm();
+            switchView('editor');
+          } else if (action === 'reset-filters') {
+            clearAllFilters();
+          }
+        });
+
+        // أحداث المُختبِر التفاعلي
+        document.getElementById('quiz-mode-due').addEventListener('click', function () {
+          uiState.quizMode = 'due';
+          buildQuizQueue();
+        });
+        document.getElementById('quiz-mode-random').addEventListener('click', function () {
+          uiState.quizMode = 'random';
+          buildQuizQueue();
+        });
+        document.getElementById('quiz-type-filter').addEventListener('change', function (e) {
+          uiState.quizTypeFilter = e.target.value;
+          buildQuizQueue();
+        });
+        document.getElementById('quiz-restart-btn').addEventListener('click', buildQuizQueue);
+
+        document.getElementById('quiz-stage').addEventListener('click', function (e) {
+          if (e.target.closest('#quiz-reveal-btn')) {
+            uiState.quizRevealed = true;
+            renderQuiz();
+            return;
+          }
+          if (e.target.closest('#quiz-hint-btn')) {
+            uiState.quizHintShown = true;
+            renderQuiz();
+            return;
+          }
+          const rateBtn = e.target.closest('[data-rate]');
+          if (rateBtn) {
+            rateCurrentQuizItem(rateBtn.getAttribute('data-rate'));
+            return;
+          }
+          const actionEl = e.target.closest('[data-action]');
+          if (!actionEl) return;
+          const act = actionEl.getAttribute('data-action');
+          if (act === 'switch-quiz-random') {
+            uiState.quizMode = 'random';
+            buildQuizQueue();
+          } else if (act === 'go-library') {
+            switchView('library');
+          } else if (act === 'go-editor') {
+            resetEditorForm();
+            switchView('editor');
+          } else if (act === 'toggle-narrate') {
+            toggleItemNarration(actionEl.getAttribute('data-id'));
+          } else if (act === 'copy') {
+            const item = state.items.find(function (i) { return i.id === actionEl.getAttribute('data-id'); });
+            if (item) copyTextToClipboard(formatForCopy(item));
+          }
+        });
+
+        // اختصارات لوحة المفاتيح للمُختبِر والنوافذ
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            document.getElementById('gem-modal').classList.remove('open');
+            closeConfirmModal();
+            return;
+          }
+          const tagName = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+          if (tagName === 'input' || tagName === 'textarea' || tagName === 'select') return;
+
+          if (uiState.currentView === 'quiz' && uiState.quizQueue.length > 0 && uiState.quizIndex < uiState.quizQueue.length) {
+            if (!uiState.quizRevealed && (e.key === ' ' || e.key === 'Enter')) {
+              e.preventDefault();
+              uiState.quizRevealed = true;
+              renderQuiz();
+            } else if (uiState.quizRevealed) {
+              if (e.key === '1') rateCurrentQuizItem('fluent');
+              else if (e.key === '2') rateCurrentQuizItem('hard');
+              else if (e.key === '3') rateCurrentQuizItem('forgot');
+            }
+          }
+        });
+
+        // أحداث نموذج الإضافة والتعديل
+        document.getElementById('form-type-selector').addEventListener('click', function (e) {
+          const btn = e.target.closest('[data-value]');
+          if (!btn) return;
+          setEditorType(btn.getAttribute('data-value'));
+        });
+
+        document.getElementById('item-text').addEventListener('input', updatePoetryLivePreview);
+
+        document.getElementById('insert-shatr-btn').addEventListener('click', function () {
+          const ta = document.getElementById('item-text');
+          const start = ta.selectionStart || 0;
+          const end = ta.selectionEnd || 0;
+          const sep = ' *** ';
+          ta.value = ta.value.slice(0, start) + sep + ta.value.slice(end);
+          ta.focus();
+          ta.setSelectionRange(start + sep.length, start + sep.length);
+          updatePoetryLivePreview();
+        });
+
+        document.querySelectorAll('[data-add-tag]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const tag = btn.getAttribute('data-add-tag');
+            const input = document.getElementById('item-tags');
+            const current = parseTagsInput(input.value);
+            if (!current.includes(tag)) {
+              current.push(tag);
+              input.value = current.join('، ');
+            }
+          });
+        });
+
+        document.getElementById('item-form').addEventListener('submit', handleFormSubmit);
+        document.getElementById('reset-form-btn').addEventListener('click', resetEditorForm);
+        document.getElementById('cancel-edit-btn').addEventListener('click', function () {
+          resetEditorForm();
+          switchView('library');
+        });
+
+        // أحداث الاستيراد المجمع
+        document.getElementById('bulk-input').addEventListener('input', renderBulkPreview);
+
+        document.getElementById('insert-bulk-example-lines').addEventListener('click', function () {
+          document.getElementById('bulk-input').value =
+            'وما نيلُ المطالبِ بالتمنّي *** ولكن تُؤخَذُ الدنيا غِلابا | أحمد شوقي | حكمة، همة | عند التحفيز للعمل الجاد\n'
+            + 'إذا كنتَ في حاجةٍ مُرسِلاً *** فأرسِل حكيماً ولا تُوصِهِ | صالح بن عبد القدوس | حكمة، إدارة | عند تفويض المهام لأهل الخبرة\n'
+            + 'العِلمُ صيدٌ والكتابةُ قيدُه | الإمام الشافعي | علم، تدوين | عند التشجيع على تدوين الفوائد';
+          renderBulkPreview();
+        });
+
+        document.getElementById('insert-bulk-example-blocks').addEventListener('click', function () {
+          document.getElementById('bulk-input').value =
+            'النوع: شعر\n'
+            + 'العنوان: سأصبر حتى يعجز الصبر عن صبري\n'
+            + 'النص: سَأَصبِرُ حَتّى يَعجَزَ الصَبرُ عَن صَبري *** وَأَصبِرُ حَتّى يَنظُرَ اللَهُ في أَمري\n'
+            + 'القائل: من روائع الشعر العربي\n'
+            + 'الوسوم: صبر، حكمة\n'
+            + 'الموقف: عند الثبات أمام الشدائد\n'
+            + '===\n'
+            + 'النوع: مقولة\n'
+            + 'العنوان: الأدب خير ميراث\n'
+            + 'النص: ما وهب الله لامرئٍ هبةً أفضل من عقله ومن أدبه.\n'
+            + 'القائل: حكمة عربية\n'
+            + 'الوسوم: أدب، حكمة';
+          renderBulkPreview();
+        });
+
+        document.getElementById('clear-bulk-btn').addEventListener('click', function () {
+          document.getElementById('bulk-input').value = '';
+          renderBulkPreview();
+        });
+
+        document.getElementById('bulk-save-btn').addEventListener('click', function () {
+          if (!uiState.bulkParsed.length) return;
+          const count = uiState.bulkParsed.length;
+          uiState.bulkParsed.slice().reverse().forEach(function (item) {
+            state.items.unshift(item);
+          });
+          recordDailyActivity();
+          saveState();
+          document.getElementById('bulk-input').value = '';
+          renderBulkPreview();
+          renderStats();
+          renderLibrary();
+          showToast('تمت إضافة ' + count + ' عنصر إلى ديوانك بنجاح ✦');
+          switchView('library');
+        });
+
+        // النسخ الاحتياطي والاستعادة
+        document.getElementById('export-json-btn').addEventListener('click', exportBackupJson);
+
+        const fileInput = document.getElementById('import-json-file');
+        document.getElementById('trigger-import-json-btn').addEventListener('click', function () {
+          fileInput.value = '';
+          fileInput.click();
+        });
+        fileInput.addEventListener('change', function (e) {
+          if (e.target.files && e.target.files[0]) {
+            handleBackupImportFile(e.target.files[0]);
+          }
+        });
+
+        document.getElementById('restore-samples-btn').addEventListener('click', function () {
+          const samples = createSeedItems();
+          const existingFingerprints = new Set(state.items.map(function (i) {
+            return normalizeArabic(i.title);
+          }));
+          let added = 0;
+          samples.forEach(function (s) {
+            if (!existingFingerprints.has(normalizeArabic(s.title))) {
+              state.items.push(s);
+              added += 1;
+            }
+          });
+          saveState();
+          renderAll();
+          showToast(added > 0 ? 'تمت إضافة ' + added + ' من الأمثلة التراثية.' : 'الأمثلة التراثية موجودة بالفعل في مكتبتك.');
+        });
+
+        document.getElementById('clear-all-data-btn').addEventListener('click', function () {
+          openConfirmModal(
+            'مسح كامل المكتبة',
+            'سيتم حذف جميع المحفوظات (' + state.items.length + ' عنصر) من هذا المتصفح. يُنصح بتصدير نسخة احتياطية أولاً. هل أنت متأكد؟',
+            function () {
+              state.items = [];
+              saveState();
+              renderAll();
+              showToast('تم تفريغ المكتبة بالكامل.');
+            }
+          );
+        });
+      }
+
+      /* =========================================
+         13. التشغيل الأولي
+         ========================================= */
+      function init() {
+        initTheme();
+        injectWebManifest();
+        loadState();
+        bindEvents();
+        renderAll();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
